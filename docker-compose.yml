@@ -1,0 +1,62 @@
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: ${DB_NAME:-foodiego}
+      MARIADB_USER: ${DB_USER:-foodiego_app}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - foodiego_db_data:/var/lib/mysql
+      - ./database/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./database/05_sessions.sql:/docker-entrypoint-initdb.d/05_sessions.sql:ro
+      - ./database/06_restaurant_coordinates.sql:/docker-entrypoint-initdb.d/06_restaurant_coordinates.sql:ro
+      - ./database/07_password_resets.sql:/docker-entrypoint-initdb.d/07_password_resets.sql:ro
+      - ./database/08_community.sql:/docker-entrypoint-initdb.d/08_community.sql:ro
+      - ./database/09_openstreetmap.sql:/docker-entrypoint-initdb.d/09_openstreetmap.sql:ro
+      - ./database/10_foodie_passport.sql:/docker-entrypoint-initdb.d/10_foodie_passport.sql:ro
+      - ./database/11_foodie_survey.sql:/docker-entrypoint-initdb.d/11_foodie_survey.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-foodiego}
+      DB_USER: ${DB_USER:-foodiego_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      PASSWORD_RESET_SECRET: ${PASSWORD_RESET_SECRET:?Set PASSWORD_RESET_SECRET (>=32 chars) in .env}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    volumes:
+      - foodiego_uploads:/usr/src/app/uploads
+
+volumes:
+  foodiego_db_data:
+  foodiego_uploads:

@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+uploads/restaurants/*
+!uploads/restaurants/mi-quang.jpg
+!uploads/restaurants/banh-xeo.jpg
+!uploads/restaurants/bun-cha-ca.webp

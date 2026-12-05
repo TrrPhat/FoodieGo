@@ -1,0 +1,62 @@
+# Android / Gradle / Kotlin
+*.iml
+.gradle/
+.kotlin/
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+
+# Android Studio / IntelliJ / VS Code
+.idea/
+.vscode/
+
+# Signing keys & secrets (never commit)
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pem
+google-services.json
+
+# Environment files (keep templates only)
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Backend / Node.js
+node_modules/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+/backend/backups/
+/backend/uploads/restaurants/*
+!/backend/uploads/restaurants/mi-quang.jpg
+!/backend/uploads/restaurants/banh-xeo.jpg
+!/backend/uploads/restaurants/bun-cha-ca.webp
+
+# Python helper scripts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local report drafts & screenshot deliverables
+*.docx
+/report_screenshots/
+/preview/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

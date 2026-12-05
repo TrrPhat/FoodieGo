@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    
+    <!-- Drop shadow -->
+    <ellipse cx="256" cy="444" rx="88" ry="18" fill="#E6D9CB" opacity="0.72"/>
+    <!-- Puffy Chef Hat -->
+    <g transform="translate(245, 160) rotate(-16)">
+      <path d="M -78 -10 C -112 -22 -114 -72 -74 -84 C -68 -122 -16 -130 8 -104 C 36 -128 88 -114 82 -74 C 114 -58 106 -14 70 -8 L 62 34 L -66 34 Z"
+            fill="#FFFFFF" stroke="#E97724" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M -60 12 Q 0 -4 60 12" fill="none" stroke="#E97724" stroke-width="10" stroke-linecap="round"/>
+      <path d="M -22 -74 Q -16 -52 -10 -34" fill="none" stroke="#FED7AA" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 24 -76 Q 20 -52 14 -34" fill="none" stroke="#FED7AA" stroke-width="7" stroke-linecap="round"/>
+      
+    </g>
+    
+    <!-- Map Pin Body -->
+    <g >
+      <path d="M 256 146 C 174 146 112 208 112 287 C 112 359 208 424 246 442 C 252 445 260 445 266 442 C 304 424 400 359 400 287 C 400 208 338 146 256 146 Z"
+            fill="#E97724"/>
+      <path d="M 142 260 C 148 202 194 166 252 162" fill="none" stroke="#FF9344" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+      <!-- Inner Face -->
+      <circle cx="256" cy="276" r="102" fill="#FFFFFF"/>
+      <circle cx="256" cy="276" r="97" fill="none" stroke="#FFF4EB" stroke-width="4"/>
+      
+    <ellipse cx="182" cy="291" rx="14" ry="8.5" fill="#FDBA74" opacity="0.72"/>
+    <ellipse cx="330" cy="291" rx="14" ry="8.5" fill="#FDBA74" opacity="0.72"/>
+      
+      <path d="M 188 264 Q 205 244 222 264" fill="none" stroke="#3A1F14" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="307" cy="259" r="11" fill="#3A1F14"/>
+      <circle cx="311" cy="254" r="4" fill="#FFFFFF"/>
+      
+      <path d="M 222 302 Q 256 322 290 296" fill="none" stroke="#3A1F14" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    
+      <g transform="translate(316, 304)">
+        <circle cx="72" cy="72" r="56" fill="#F6B638" stroke="#3A1F14" stroke-width="8"/>
+        <circle cx="72" cy="72" r="44" fill="#FDE68A"/>
+        <text x="72" y="84" text-anchor="middle" font-family="Arial Rounded MT Bold, Segoe UI, sans-serif" font-weight="900" font-size="34" fill="#3A1F14">&lt;30k</text>
+      </g>
+  </svg>

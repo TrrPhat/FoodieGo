@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#D9F4EE"/>
+    <!-- Steam -->
+    <path d="M 208 158 Q 194 134 210 112" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 256 148 Q 242 122 258 98" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 304 158 Q 290 134 306 112" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <!-- Soup bowl -->
+    <path d="M 96 244 H 416 C 416 356 346 408 256 408 C 166 408 96 356 96 244 Z" fill="#FFFFFF" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <ellipse cx="256" cy="242" rx="146" ry="42" fill="#FB923C" stroke="#3A1F14" stroke-width="9"/>
+    <!-- Fishcake slices + tomato + herbs -->
+    <ellipse cx="204" cy="238" rx="36" ry="20" fill="#FDE68A" stroke="#3A1F14" stroke-width="7"/>
+    <ellipse cx="282" cy="244" rx="34" ry="18" fill="#FDE68A" stroke="#3A1F14" stroke-width="7"/>
+    <circle cx="322" cy="224" r="20" fill="#EF4444" stroke="#3A1F14" stroke-width="7"/>
+    <path d="M 238 220 Q 254 196 270 218 Z" fill="#65A30D" stroke="#3A1F14" stroke-width="6"/>
+    <rect x="184" y="408" width="144" height="16" rx="8" fill="#3A1F14"/>
+  </svg>

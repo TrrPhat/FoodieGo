@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#F3EAE2"/>
+    <!-- Glass of ca phe sua da -->
+    <path d="M 164 176 H 348 L 326 404 H 186 Z" fill="#FFFFFF" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <!-- Coffee & condensed milk gradient layers -->
+    <path d="M 176 238 H 336 L 326 354 H 186 Z" fill="#7C4A2D"/>
+    <path d="M 186 354 H 326 L 321 394 H 191 Z" fill="#FDE6C4"/>
+    <!-- Ice cubes -->
+    <rect x="200" y="202" width="46" height="44" rx="10" transform="rotate(-10 200 202)" fill="#E0F2FE" stroke="#3A1F14" stroke-width="7"/>
+    <rect x="256" y="196" width="48" height="46" rx="10" transform="rotate(12 256 196)" fill="#BAE6FD" stroke="#3A1F14" stroke-width="7"/>
+    <!-- Phin filter lid on top -->
+    <rect x="148" y="156" width="216" height="22" rx="10" fill="#94A3B8" stroke="#3A1F14" stroke-width="8"/>
+    <rect x="186" y="106" width="140" height="50" rx="8" fill="#CBD5E1" stroke="#3A1F14" stroke-width="8"/>
+    <path d="M 176 106 H 336" stroke="#3A1F14" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="256" cy="92" r="12" fill="#94A3B8" stroke="#3A1F14" stroke-width="7"/>
+  </svg>

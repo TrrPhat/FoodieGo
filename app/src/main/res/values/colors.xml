@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="foodiego_background">#FFFFFDF9</color>
+    <color name="foodiego_surface">#FFFFFFFF</color>
+    <color name="foodiego_primary">#FFE94F37</color>
+    <color name="foodiego_secondary">#FF197C6D</color>
+    <color name="foodiego_tertiary">#FFF3B23C</color>
+    <color name="foodiego_accent">#FF7B4B6A</color>
+    <color name="foodiego_ink">#FF2B211B</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

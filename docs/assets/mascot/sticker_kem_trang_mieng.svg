@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#FCE7F3"/>
+    <!-- Ice cream scoops & cone -->
+    <circle cx="212" cy="204" r="56" fill="#F9A8D4" stroke="#3A1F14" stroke-width="10"/>
+    <circle cx="300" cy="204" r="56" fill="#A7F3D0" stroke="#3A1F14" stroke-width="10"/>
+    <circle cx="256" cy="154" r="58" fill="#FDE68A" stroke="#3A1F14" stroke-width="10"/>
+    <circle cx="256" cy="96" r="18" fill="#EF4444" stroke="#3A1F14" stroke-width="7"/>
+    <path d="M 164 238 H 348 L 256 426 Z" fill="#F59E0B" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <line x1="204" y1="268" x2="288" y2="352" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>
+    <line x1="308" y1="268" x2="224" y2="352" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>
+  </svg>

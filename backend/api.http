@@ -1,0 +1,50 @@
+@base = http://127.0.0.1:3000/api
+@token = REPLACE_WITH_YOUR_TOKEN
+
+### Public health
+GET {{base}}/health
+
+### Restaurant discovery
+GET {{base}}/restaurants?q=mi%20quang&budget=under50&limit=20
+
+### Restaurant detail
+GET {{base}}/restaurants/mi-quang
+
+### Recommendations
+GET {{base}}/discovery/recommendations?mood=comfort
+
+### Roulette, avoid immediate repetition
+GET {{base}}/discovery/roulette?previousSlug=mi-quang
+
+### Nearby, only restaurants with verified coordinates entered
+GET {{base}}/restaurants/nearby?latitude=16.06&longitude=108.22&radiusKm=5
+
+### Current profile
+GET {{base}}/me
+Authorization: Bearer {{token}}
+
+### Update name
+PATCH {{base}}/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"Bạn mê ăn"}
+
+### Preferences
+PUT {{base}}/me/preferences
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"categoryIds":["1","2"]}
+
+### Save restaurant
+PUT {{base}}/me/favorites/mi-quang
+Authorization: Bearer {{token}}
+
+### My reviews
+GET {{base}}/me/reviews
+Authorization: Bearer {{token}}
+
+### Admin list (ADMIN token required)
+GET {{base}}/admin/restaurants
+Authorization: Bearer {{token}}

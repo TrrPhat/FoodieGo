@@ -1,0 +1,4 @@
+slug,name,category_slug,city,district,address,min_price,max_price,prices_verified,latitude,longitude,opening_hours,image_path,image_credit,source_url
+mi-quang,Mì Quảng Bà Mua,mi-quang,Đà Nẵng,Hải Châu,"19–21 Trần Bình Trọng, Hải Châu, Đà Nẵng",35000,65000,0,,,,restaurants/mi-quang.jpg,Visit Da Nang,https://visitdanang.travel/mi-quang-ba-mua
+banh-xeo,Bánh xèo Bà Dưỡng,banh-xeo,Đà Nẵng,Hải Châu,"K280/23 Hoàng Diệu, Hải Châu, Đà Nẵng",30000,80000,0,,,,restaurants/banh-xeo.jpg,Visit Da Nang,https://visitdanang.travel/vi/banh-xeo-ba-duong
+bun-cha-ca,Bún chả cá 109,bun-ca,Đà Nẵng,Hải Châu,"109 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng",30000,55000,0,,,,restaurants/bun-cha-ca.webp,Món Ăn Đà Nẵng,https://monandanang.vn/restaurant/g_ChIJuRo-ujAYQjER1Zn689p6UQQ-bun-cha-ca-109

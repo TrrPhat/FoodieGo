@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.FoodieGo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/foodiego_background</item>
+    </style>
+
+    <style name="Theme.FoodieGo.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/foodiego_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/foodiego_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.FoodieGo</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/foodiego_background</item>
+        <item name="android:navigationBarColor">@color/foodiego_surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

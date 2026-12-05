@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#FEF2F2"/>
+    <!-- Croissant / pastry -->
+    <path d="M 110 296 C 110 202 184 156 256 156 C 328 156 402 202 402 296 C 392 328 346 332 326 306 C 304 336 208 336 186 306 C 166 332 120 328 110 296 Z"
+          fill="#F59E0B" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M 192 178 Q 204 246 186 304" fill="none" stroke="#3A1F14" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 320 178 Q 308 246 326 304" fill="none" stroke="#3A1F14" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 256 160 V 324" fill="none" stroke="#3A1F14" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 218 124 L 224 136 L 236 142 L 224 148 L 218 160 L 212 148 L 200 142 L 212 136 Z" fill="#F6B638"/>
+  </svg>

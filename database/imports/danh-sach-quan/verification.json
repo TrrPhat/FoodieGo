@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "inputRows": 195,
+  "newRestaurants": 194,
+  "reusedRestaurants": 1,
+  "totalRestaurantsWithOriginalSeed": 197,
+  "sourceRecords": 195,
+  "existingRowsPreserved": true,
+  "rawCsvFieldsPreserved": true,
+  "newImages": 0,
+  "newCoordinates": 0,
+  "reimportCreatesDuplicates": false,
+  "testedServer": "MariaDB/XAMPP",
+  "mainDatabaseModified": false
+}

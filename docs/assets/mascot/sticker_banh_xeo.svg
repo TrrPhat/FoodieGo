@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#FFEFE3"/>
+    <!-- Plate -->
+    <ellipse cx="256" cy="296" rx="184" ry="104" fill="#FFFFFF" stroke="#3A1F14" stroke-width="11"/>
+    <ellipse cx="256" cy="296" rx="152" ry="82" fill="#FFF9EF" stroke="#E5D5C3" stroke-width="5"/>
+    <!-- Fresh lettuce leaves -->
+    <circle cx="170" cy="260" r="44" fill="#84CC16" stroke="#3A1F14" stroke-width="8"/>
+    <circle cx="212" cy="236" r="38" fill="#65A30D" stroke="#3A1F14" stroke-width="8"/>
+    <!-- Crispy golden folded crepe -->
+    <path d="M 152 288 C 166 196 346 196 368 292 C 304 340 202 336 152 288 Z" fill="#FACC15" stroke="#3A1F14" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 178 278 Q 256 234 342 276" fill="none" stroke="#CA8A04" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="232" cy="248" r="10" fill="#FB6A18"/>
+    <circle cx="288" cy="252" r="9" fill="#FB6A18"/>
+    <!-- Dipping bowl -->
+    <circle cx="352" cy="330" r="40" fill="#FFFFFF" stroke="#3A1F14" stroke-width="8"/>
+    <circle cx="352" cy="330" r="27" fill="#EA580C"/>
+    <circle cx="346" cy="326" r="5" fill="#FDE047"/>
+  </svg>

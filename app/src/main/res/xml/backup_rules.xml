@@ -1,0 +1,4 @@
+<full-backup-content>
+    <exclude domain="sharedpref" path="foodiego_session.xml" />
+    <exclude domain="sharedpref" path="foodiego_ui_preview.xml" />
+</full-backup-content>

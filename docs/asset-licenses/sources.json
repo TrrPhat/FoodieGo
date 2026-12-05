@@ -1,0 +1,26 @@
+[
+  {
+    "name": "banh-xeo",
+    "page": "https://visitdanang.travel/vi/banh-xeo-ba-duong",
+    "image": "https://visitdanang.travel/VisitDaNang/_default_upload_bucket/2794/image-thumb__2794__720_jpg/b%C3%A0%20d%C6%B0%E1%BB%A1ng_1743328055.ff2cf70b.jpg",
+    "file": "assets/banh-xeo.jpg",
+    "width": 720,
+    "height": 405
+  },
+  {
+    "name": "mi-quang",
+    "page": "https://visitdanang.travel/mi-quang-ba-mua",
+    "image": "https://visitdanang.travel/VisitDaNang/_default_upload_bucket/2796/image-thumb__2796__720_jpg/m%C3%AC%20qu%E1%BA%A3ng%20b%C3%A0%20mua_1743328318.039af6b2.jpg",
+    "file": "assets/mi-quang.jpg",
+    "width": 720,
+    "height": 347
+  },
+  {
+    "name": "bun-cha-ca",
+    "page": "https://monandanang.vn/restaurant/g_ChIJuRo-ujAYQjER1Zn689p6UQQ-bun-cha-ca-109",
+    "image": "https://images.monandanang.vn/photos/google_maps/ChIJuRo-ujAYQjER1Zn689p6UQQ/cover_medium.webp",
+    "file": "assets/bun-cha-ca.webp",
+    "width": 800,
+    "height": 533
+  }
+]

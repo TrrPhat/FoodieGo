@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#FFEFE9"/>
+    <!-- Burger -->
+    <path d="M 116 234 C 116 144 396 144 396 234 Z" fill="#F59E0B" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <circle cx="196" cy="186" r="6" fill="#FEF3C7"/><circle cx="256" cy="176" r="6" fill="#FEF3C7"/><circle cx="314" cy="188" r="6" fill="#FEF3C7"/>
+    <path d="M 106 254 Q 156 234 206 254 Q 256 234 306 254 Q 356 234 406 254" fill="none" stroke="#84CC16" stroke-width="18" stroke-linecap="round"/>
+    <rect x="114" y="268" width="284" height="38" rx="18" fill="#78350F" stroke="#3A1F14" stroke-width="10"/>
+    <path d="M 184 268 L 220 302 L 256 268 Z" fill="#FACC15" stroke="#3A1F14" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 122 308 H 390 C 390 356 350 374 256 374 C 162 374 122 356 122 308 Z" fill="#F59E0B" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+  </svg>

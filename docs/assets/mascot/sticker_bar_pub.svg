@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#E1F2FE"/>
+    <!-- Mocktail / drink glass with citrus slice -->
+    <circle cx="342" cy="166" r="44" fill="#F6B638" stroke="#3A1F14" stroke-width="9"/>
+    <circle cx="342" cy="166" r="30" fill="#FEF08A"/>
+    <path d="M 144 166 H 368 L 256 294 Z" fill="#FFFFFF" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M 172 198 H 340 L 256 294 Z" fill="#38BDF8"/>
+    <line x1="256" y1="294" x2="256" y2="394" stroke="#3A1F14" stroke-width="11" stroke-linecap="round"/>
+    <line x1="192" y1="394" x2="320" y2="394" stroke="#3A1F14" stroke-width="12" stroke-linecap="round"/>
+    <line x1="286" y1="108" x2="246" y2="230" stroke="#FB6A18" stroke-width="10" stroke-linecap="round"/>
+  </svg>

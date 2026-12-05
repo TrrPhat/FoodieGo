@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <circle cx="256" cy="256" r="218" fill="#F7ECF3"/>
+    <!-- Cloche dome -->
+    <circle cx="256" cy="148" r="20" fill="#F6B638" stroke="#3A1F14" stroke-width="9"/>
+    <path d="M 112 318 C 112 214 176 168 256 168 C 336 168 400 214 400 318 Z" fill="#FFFFFF" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M 152 268 C 160 222 194 196 232 190" fill="none" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+    <!-- Platter base -->
+    <rect x="86" y="318" width="340" height="28" rx="14" fill="#7E496C" stroke="#3A1F14" stroke-width="10"/>
+    <path d="M 358 144 L 364 160 L 380 166 L 364 172 L 358 188 L 352 172 L 336 166 L 352 160 Z" fill="#F6B638"/>
+  </svg>

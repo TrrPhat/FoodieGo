@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
                 else -> false
             }
             SideEffect {
-                val navColor = if (isDark) android.graphics.Color.parseColor("#121B28") else android.graphics.Color.WHITE
+                val navColor = if (isDark) android.graphics.Color.parseColor("#3A241A") else android.graphics.Color.WHITE
                 enableEdgeToEdge(
                     statusBarStyle = if (isDark) {
                         SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)

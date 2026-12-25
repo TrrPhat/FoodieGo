@@ -1,18 +1,18 @@
-import mysql from 'mysql2/promise';
-import { loadConfig } from './config.js';
-import { createRepository } from './repository.js';
+import { createPool } from './config/database.js';
+import { loadConfig } from './config/config.js';
+import { createRepository } from './repositories/restaurant-repository.js';
 import { createApp } from './app.js';
-import { createAccountRepository } from './account-repository.js';
-import { createAdminRepository } from './admin-repository.js';
-import { createPasswordRepository } from './password-repository.js';
-import { createMailer } from './mailer.js';
+import { createAccountRepository } from './repositories/account-repository.js';
+import { createAdminRepository } from './repositories/admin-repository.js';
+import { createPasswordRepository } from './repositories/password-repository.js';
+import { createMailer } from './services/mailer.js';
 
 let pool;
 let shuttingDown = false;
 
 try {
   const config = loadConfig();
-  pool = mysql.createPool(config.database);
+  pool = createPool(config.database);
   const repository = createRepository(pool);
   await repository.health();
   await pool.execute('SELECT token_hash FROM auth_sessions LIMIT 0');

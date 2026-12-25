@@ -129,6 +129,12 @@ function wrapSvg(content, width = 512, height = 512) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${content}</svg>`;
 }
 
+// Food stickers have no baked background disc: each card paints its own "Gánh Phố" colour tile behind them.
+// The tighter viewBox trims the empty margin so the dish fills the tile.
+function wrapSticker(content) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 56 400 400" width="512" height="512">${content}</svg>`;
+}
+
 const assets = {
   // 1. Clean transparent-background brand logo (Chef Pin + FoodieGo wordmark)
   chef_pin_logo_clean: wrapSvg(`
@@ -257,8 +263,7 @@ const assets = {
   })),
 
   // --- FOOD CATEGORY STICKERS ---
-  sticker_mi_quang: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FFF4DC"/>
+  sticker_mi_quang: wrapSticker(`
     <!-- Crispy rice cracker -->
     <ellipse cx="328" cy="184" rx="54" ry="48" fill="#FDE68A" stroke="${INK}" stroke-width="9"/>
     <circle cx="314" cy="176" r="4" fill="${INK}"/><circle cx="340" cy="168" r="4" fill="${INK}"/><circle cx="336" cy="194" r="4" fill="${INK}"/>
@@ -279,8 +284,7 @@ const assets = {
     <rect x="184" y="408" width="144" height="16" rx="8" fill="${INK}"/>
   `),
 
-  sticker_banh_xeo: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FFEFE3"/>
+  sticker_banh_xeo: wrapSticker(`
     <!-- Plate -->
     <ellipse cx="256" cy="296" rx="184" ry="104" fill="#FFFFFF" stroke="${INK}" stroke-width="11"/>
     <ellipse cx="256" cy="296" rx="152" ry="82" fill="#FFF9EF" stroke="#E5D5C3" stroke-width="5"/>
@@ -298,8 +302,7 @@ const assets = {
     <circle cx="346" cy="326" r="5" fill="#FDE047"/>
   `),
 
-  sticker_bun_ca: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="${TEAL_SOFT}"/>
+  sticker_bun_ca: wrapSticker(`
     <!-- Steam -->
     <path d="M 208 158 Q 194 134 210 112" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
     <path d="M 256 148 Q 242 122 258 98" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
@@ -315,8 +318,7 @@ const assets = {
     <rect x="184" y="408" width="144" height="16" rx="8" fill="${INK}"/>
   `),
 
-  sticker_ca_phe: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#F3EAE2"/>
+  sticker_ca_phe: wrapSticker(`
     <!-- Glass of ca phe sua da -->
     <path d="M 164 176 H 348 L 326 404 H 186 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>
     <!-- Coffee & condensed milk gradient layers -->
@@ -332,8 +334,7 @@ const assets = {
     <circle cx="256" cy="92" r="12" fill="#94A3B8" stroke="${INK}" stroke-width="7"/>
   `),
 
-  sticker_banh_mi: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FEF3C7"/>
+  sticker_banh_mi: wrapSticker(`
     <g transform="rotate(-16 256 256)">
       <!-- Baguette body -->
       <path d="M 88 262 C 88 188 168 158 256 158 C 344 158 424 188 424 262 C 424 314 352 344 256 344 C 160 344 88 314 88 262 Z"
@@ -349,8 +350,7 @@ const assets = {
     </g>
   `),
 
-  sticker_bun_bo_hue: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FFE4E6"/>
+  sticker_bun_bo_hue: wrapSticker(`
     <path d="M 96 248 H 416 C 416 360 346 410 256 410 C 166 410 96 360 96 248 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="11"/>
     <ellipse cx="256" cy="246" rx="146" ry="42" fill="#EA580C" stroke="${INK}" stroke-width="9"/>
     <ellipse cx="210" cy="242" rx="34" ry="20" fill="#B45309" stroke="${INK}" stroke-width="7"/>
@@ -360,8 +360,7 @@ const assets = {
     <rect x="184" y="410" width="144" height="16" rx="8" fill="${INK}"/>
   `),
 
-  sticker_mon_chay: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#ECFDF5"/>
+  sticker_mon_chay: wrapSticker(`
     <path d="M 104 252 H 408 C 408 358 342 406 256 406 C 170 406 104 358 104 252 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="11"/>
     <path d="M 148 250 C 148 190 218 162 256 196 C 294 162 364 190 364 250 Z" fill="${LEAF_LIGHT}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
     <circle cx="204" cy="232" r="20" fill="#FDBA74" stroke="${INK}" stroke-width="7"/>
@@ -370,8 +369,7 @@ const assets = {
     <rect x="184" y="406" width="144" height="16" rx="8" fill="${INK}"/>
   `),
 
-  sticker_nha_hang: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#F7ECF3"/>
+  sticker_nha_hang: wrapSticker(`
     <!-- Cloche dome -->
     <circle cx="256" cy="148" r="20" fill="${GOLD}" stroke="${INK}" stroke-width="9"/>
     <path d="M 112 318 C 112 214 176 168 256 168 C 336 168 400 214 400 318 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>
@@ -381,8 +379,7 @@ const assets = {
     <path d="M 358 144 L 364 160 L 380 166 L 364 172 L 358 188 L 352 172 L 336 166 L 352 160 Z" fill="${GOLD}"/>
   `),
 
-  sticker_do_an_nhanh: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FFEFE9"/>
+  sticker_do_an_nhanh: wrapSticker(`
     <!-- Burger -->
     <path d="M 116 234 C 116 144 396 144 396 234 Z" fill="#F59E0B" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>
     <circle cx="196" cy="186" r="6" fill="#FEF3C7"/><circle cx="256" cy="176" r="6" fill="#FEF3C7"/><circle cx="314" cy="188" r="6" fill="#FEF3C7"/>
@@ -392,8 +389,7 @@ const assets = {
     <path d="M 122 308 H 390 C 390 356 350 374 256 374 C 162 374 122 356 122 308 Z" fill="#F59E0B" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>
   `),
 
-  sticker_khu_am_thuc: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FFF7ED"/>
+  sticker_khu_am_thuc: wrapSticker(`
     <!-- Lantern + skewers -->
     <rect x="228" y="88" width="56" height="18" rx="6" fill="${INK}"/>
     <ellipse cx="256" cy="196" rx="84" ry="96" fill="${PIN_MAIN}" stroke="${INK}" stroke-width="11"/>
@@ -410,8 +406,7 @@ const assets = {
     </g>
   `),
 
-  sticker_kem_trang_mieng: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FCE7F3"/>
+  sticker_kem_trang_mieng: wrapSticker(`
     <!-- Ice cream scoops & cone -->
     <circle cx="212" cy="204" r="56" fill="#F9A8D4" stroke="${INK}" stroke-width="10"/>
     <circle cx="300" cy="204" r="56" fill="#A7F3D0" stroke="${INK}" stroke-width="10"/>
@@ -422,8 +417,7 @@ const assets = {
     <line x1="308" y1="268" x2="224" y2="352" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>
   `),
 
-  sticker_bar_pub: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="${BLUE_SOFT}"/>
+  sticker_bar_pub: wrapSticker(`
     <!-- Mocktail / drink glass with citrus slice -->
     <circle cx="342" cy="166" r="44" fill="${GOLD}" stroke="${INK}" stroke-width="9"/>
     <circle cx="342" cy="166" r="30" fill="#FEF08A"/>
@@ -434,8 +428,7 @@ const assets = {
     <line x1="286" y1="108" x2="246" y2="230" stroke="${PIN_MAIN}" stroke-width="10" stroke-linecap="round"/>
   `),
 
-  sticker_tiem_banh: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#FEF2F2"/>
+  sticker_tiem_banh: wrapSticker(`
     <!-- Croissant / pastry -->
     <path d="M 110 296 C 110 202 184 156 256 156 C 328 156 402 202 402 296 C 392 328 346 332 326 306 C 304 336 208 336 186 306 C 166 332 120 328 110 296 Z"
           fill="#F59E0B" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>
@@ -445,8 +438,7 @@ const assets = {
     <path d="M 218 124 L 224 136 L 236 142 L 224 148 L 218 160 L 212 148 L 200 142 L 212 136 Z" fill="${GOLD}"/>
   `),
 
-  sticker_default_food: wrapSvg(`
-    <circle cx="256" cy="256" r="218" fill="#F6EFE6"/>
+  sticker_default_food: wrapSticker(`
     <path d="M 104 246 H 408 C 408 356 340 404 256 404 C 172 404 104 356 104 246 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="11"/>
     <path d="M 140 244 C 146 184 366 184 372 244 Z" fill="${GOLD}" stroke="${INK}" stroke-width="9"/>
     <line x1="176" y1="116" x2="294" y2="232" stroke="${PIN_MAIN}" stroke-width="11" stroke-linecap="round"/>

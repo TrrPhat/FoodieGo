@@ -1,5 +1,5 @@
-import '../src/config.js';
-import { createMailer } from '../src/mailer.js';
+import '../src/config/config.js';
+import { createMailer } from '../src/services/mailer.js';
 try {
   const mailer = createMailer();
   if (!mailer) throw new Error('Điền SMTP_HOST, SMTP_USER, SMTP_PASSWORD trong backend/.env trước.');

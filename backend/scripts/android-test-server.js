@@ -1,14 +1,15 @@
 // Temporary API/database solely for Android instrumentation. Never writes to foodiego.
 import mysql from 'mysql2/promise';
+import { createPool } from '../src/config/database.js';
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import { loadConfig } from '../src/config.js';
+import { loadConfig } from '../src/config/config.js';
 import { createApp } from '../src/app.js';
-import { createRepository } from '../src/repository.js';
-import { createAccountRepository } from '../src/account-repository.js';
-import { createAdminRepository } from '../src/admin-repository.js';
-import { hashPassword } from '../src/security.js';
-import { createPasswordRepository } from '../src/password-repository.js';
+import { createRepository } from '../src/repositories/restaurant-repository.js';
+import { createAccountRepository } from '../src/repositories/account-repository.js';
+import { createAdminRepository } from '../src/repositories/admin-repository.js';
+import { hashPassword } from '../src/utils/security.js';
+import { createPasswordRepository } from '../src/repositories/password-repository.js';
 import express from 'express';
 
 const name = `foodiego_android_test_${Date.now()}_${randomUUID().replaceAll('-', '').slice(0, 8)}`;
@@ -23,7 +24,7 @@ async function cleanup() {
 try {
   const config = loadConfig(); control = await mysql.createConnection(config.database);
   await control.query(`CREATE DATABASE \`${name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`); created = true;
-  pool = mysql.createPool({ ...config.database, database: name });
+  pool = createPool({ ...config.database, database: name });
   for (const file of ['01_schema.sql', '02_seed.sql', '05_sessions.sql', '06_restaurant_coordinates.sql', '07_password_resets.sql', '08_community.sql', '09_openstreetmap.sql', '10_foodie_passport.sql', '11_foodie_survey.sql']) {
     const text = (await readFile(new URL(`../../database/${file}`, import.meta.url), 'utf8')).split('\n')
       .filter(line => !line.trim().startsWith('--') && !/^\s*(CREATE DATABASE|USE )/i.test(line)).join('\n');

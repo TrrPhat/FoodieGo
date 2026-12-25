@@ -21,7 +21,7 @@ Script chạy trong transaction, lưu dữ liệu cũ vào `backend/backups/coor
 
 ## Bản đồ trong app
 
-`ui/components/OsmRestaurantMap.kt` dùng MapLibre Native 13.7.1 bản OpenGL ES và tile raster HTTPS của OpenStreetMap. Chọn OpenGL ES vì emulator hiện tại không khởi tạo được Vulkan. Không dùng Google Cloud, API key hay billing. Ghim cam mở chi tiết quán; ghim xanh là vị trí GPS. Không cấp quyền GPS vẫn xem được quán theo khu vực. Dữ liệu quán luôn lấy từ MySQL qua API, không tự lấy danh sách quán từ OSM.
+`ui/components/map/OsmRestaurantMap.kt` dùng MapLibre Native 13.7.1 bản OpenGL ES và tile raster HTTPS của OpenStreetMap. Chọn OpenGL ES vì emulator hiện tại không khởi tạo được Vulkan. Không dùng Google Cloud, API key hay billing. Ghim cam mở chi tiết quán; ghim xanh là vị trí GPS. Không cấp quyền GPS vẫn xem được quán theo khu vực. Dữ liệu quán luôn lấy từ MySQL qua API, không tự lấy danh sách quán từ OSM.
 
 Tile có HTTP cache 50 MB, giữ header cache của server; User-Agent nhận diện FoodieGo. Có ghi công và liên kết OpenStreetMap rõ ràng. Chỉ tải tile của bản đồ đang xem; không có tải trước, tải hàng loạt hoặc tải ngoại tuyến. Máy chủ cộng đồng không có cam kết hoạt động; dùng phải tuân theo [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/). Không được xem đây là dịch vụ miễn phí không giới hạn.
 

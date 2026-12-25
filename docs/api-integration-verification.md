@@ -1,5 +1,7 @@
 # FoodieGo Android API Integration
 
+> Tài liệu ghi lại một thời điểm trong quá khứ. Đường dẫn file bên dưới theo cấu trúc cũ; cấu trúc hiện tại xem [android-source-map.md](android-source-map.md) và [backend/README.md](../backend/README.md).
+
 Ngày: 2026-10-29.
 
 ## Đường dữ liệu

@@ -6,6 +6,33 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
+/** Shared 4dp rhythm used by screens and reusable components. */
+object FoodieSpacing {
+    val xxs = 4.dp
+    val xs = 8.dp
+    val sm = 12.dp
+    val md = 16.dp
+    val lg = 24.dp
+    val xl = 32.dp
+}
+
+/** Signboard corner radii. Every outlined block picks one of these. */
+object FoodieRadii {
+    val compact = 10.dp
+    val control = 14.dp
+    val card = 18.dp
+    val hero = 24.dp
+}
+
+/** Brush-line widths and the hard drop of a painted block. */
+object FoodieStroke {
+    val hairline = 1.dp
+    val chip = 1.5.dp
+    val card = 2.dp
+    val drop = 4.dp
+    val dropSmall = 3.dp
+}
+
 data class AdaptiveMetrics(
     val widthDp: Int,
     val heightDp: Int,

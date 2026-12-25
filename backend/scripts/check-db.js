@@ -1,7 +1,7 @@
 import mysql from 'mysql2/promise';
-import { loadConfig } from '../src/config.js';
-import { createRepository } from '../src/repository.js';
-import { parseFilters } from '../src/validation.js';
+import { loadConfig } from '../src/config/config.js';
+import { createRepository } from '../src/repositories/restaurant-repository.js';
+import { parseFilters } from '../src/utils/validation.js';
 
 let pool;
 try {

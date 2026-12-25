@@ -15,10 +15,10 @@ FoodieGo/
 │   │   ├── domain/             # Lọc tìm kiếm, tâm trạng, Food Tour Planner, Food Roulette
 │   │   ├── notifications/      # Lập lịch nhắc giờ ăn (MealReminderScheduler)
 │   │   ├── viewmodel/          # FoodieStore (quản lý trạng thái & điều phối API)
-│   │   └── ui/                 # Screens, Components, Navigation 5 tab & Theme Sáng/Tối
+│   │   └── ui/                 # screens/ theo tính năng, components/, navigation/, theme/
 │   └── proguard-rules.pro      # Quy tắc R8/ProGuard cho bản build release
 ├── backend/                    # REST API Server (Node.js >= 20.13, Express 5, mysql2)
-│   ├── src/                    # Định tuyến, xác thực scrypt + SHA-256 session, kiểm tra đầu vào
+│   ├── src/                    # config, routes, middleware, repositories, services, utils
 │   ├── scripts/                # Migrate SQL, import OpenStreetMap, cấp quyền admin, kiểm thử
 │   ├── test/                   # Unit & contract tests (node:test)
 │   └── Dockerfile              # Container production (Node 22 Alpine, non-root user, healthcheck)
@@ -44,6 +44,7 @@ Xem chi tiết phân lớp Android tại [docs/android-source-map.md](docs/andro
 - **Chi tiết quán & Cộng đồng:** Thư viện ảnh phóng to 100–400%, trạng thái *Đang mở / Sắp đóng / Đã đóng* thời gian thực, chỉ đường Google Maps (`geo:`), đánh giá 1–5 sao và bình luận.
 - **Hộ chiếu Ẩm thực & Linh vật Bếp Pin:** Check-in quán ăn, theo dõi lịch chuỗi ngày theo tháng, 5 thử thách ẩm thực và mở khóa bộ 8 linh vật đồng hành.
 - **Cá nhân hóa & Bảo mật:** Quán đã lưu & bộ sưu tập, nhắc giờ ăn thông minh, chuyển đổi **Giao diện Sáng / Tối (Dark Mode)** tức thì, mã hóa token bằng **Android Keystore AES-GCM**, khôi phục mật khẩu bằng mã OTP 8 chữ số qua SMTP ([docs/gmail-smtp.md](docs/gmail-smtp.md)).
+- **Ảnh minh họa món:** Quán chưa có ảnh riêng hiện ảnh chụp món cùng loại từ Wikimedia Commons, luôn có nhãn; trang chi tiết ghi tác giả, giấy phép và nguồn. Danh sách đầy đủ: `docs/asset-licenses/dish-photos.json`.
 - **Không gian Quản trị (Admin):** Quản lý quán ăn, tải ảnh, duyệt đóng góp cộng đồng, quản lý danh mục, kiểm duyệt đánh giá và khóa/mở khóa tài khoản.
 
 ---
@@ -60,12 +61,34 @@ Copy-Item .env.example .env
 # Cập nhật DB_PASSWORD (và cấu hình SMTP nếu dùng tính năng quên mật khẩu)
 ```
 
-2. Khởi tạo/cập nhật bảng, nạp dữ liệu OpenStreetMap (tùy chọn) và chạy server:
+2. **Chỉ khi máy chưa có database `foodiego`**: chạy từ thư mục gốc của project để tạo bảng và ba quán gốc. Nếu PowerShell không tìm thấy `mysql`, dùng đường dẫn đầy đủ, ví dụ `C:\xampp\mysql\bin\mysql.exe`.
 
 ```powershell
+mysql --default-character-set=utf8mb4 -u root -p -e "source database/01_schema.sql"
+mysql --default-character-set=utf8mb4 -u root -p -e "source database/02_seed.sql"
+```
+
+3. Cài thư viện, cập nhật bảng và tọa độ của ba quán gốc:
+
+```powershell
+cd backend
 npm.cmd install
 npm.cmd run migrate
+npm.cmd run migrate:coordinates
+cd ..
+```
+
+4. Nạp dữ liệu quán (chạy lại không tạo quán trùng):
+
+```powershell
+mysql --default-character-set=utf8mb4 -u root -p foodiego -e "source database/imports/danh-sach-quan/import_quan_foodiego.sql"
+cd backend
 npm.cmd run import:openstreetmap
+```
+
+5. Kiểm tra rồi chạy server. `check:db` cần báo 13 danh mục và 2903 quán đang hiển thị:
+
+```powershell
 npm.cmd run check:db
 npm.cmd start
 ```

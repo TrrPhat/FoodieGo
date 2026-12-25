@@ -37,7 +37,11 @@ data class FoodTourPlan(
     val stops: List<FoodTourStop>,
     val estimatedMinTotal: Long,
     val estimatedMaxTotal: Long,
-    val totalDistanceKm: Double
+    val totalDistanceKm: Double,
+    /** The chosen district had too few places, so others were added. */
+    val districtRelaxed: Boolean = false,
+    /** Too few places had a known price in the chosen range, so others were added. */
+    val budgetRelaxed: Boolean = false
 )
 
 private class IndexedCandidate(
@@ -54,16 +58,21 @@ fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double 
     return 6371.0088 * 2.0 * atan2(sqrt(min(1.0, a)), sqrt(1.0 - min(1.0, a)))
 }
 
-private fun candidatePoolForTour(restaurants: List<Restaurant>, district: String, budget: String): List<Restaurant> {
-    if (restaurants.isEmpty()) return emptyList()
-    val inDistrict = if (district == "Đà Nẵng") restaurants else restaurants.filter { it.district == district }
-    val scoped = if (inDistrict.size >= 4) inDistrict else restaurants
+private class TourPool(val places: List<Restaurant>, val districtRelaxed: Boolean = false, val budgetRelaxed: Boolean = false)
+
+private fun candidatePoolForTour(restaurants: List<Restaurant>, district: String, budget: String): TourPool {
+    if (restaurants.isEmpty()) return TourPool(emptyList())
+    val wanted = normalized(district)
+    val inDistrict = if (district == "Đà Nẵng") restaurants else restaurants.filter { normalized(it.district) == wanted }
+    val districtRelaxed = inDistrict.size < 4 && inDistrict.size < restaurants.size
+    val scoped = if (districtRelaxed) restaurants else inDistrict
     val inBudget = when (budget) {
         "under50" -> scoped.filter { it.pricesKnown && it.minPrice < 50000L }
         "50to100" -> scoped.filter { it.pricesKnown && it.maxPrice >= 50000L && it.minPrice <= 100000L }
         else -> scoped
     }
-    return if (inBudget.size >= 4) inBudget else scoped
+    val budgetRelaxed = inBudget.size < 4 && inBudget.size < scoped.size
+    return TourPool(if (budgetRelaxed) scoped else inBudget, districtRelaxed, budgetRelaxed)
 }
 
 private fun indexCandidates(pool: List<Restaurant>, normFavs: List<String>): List<IndexedCandidate> = pool.map { r ->
@@ -73,7 +82,8 @@ private fun indexCandidates(pool: List<Restaurant>, normFavs: List<String>): Lis
     if (r.pricesVerified) base += 10.0
     if (!r.imageUrl.isNullOrBlank() || r.images.isNotEmpty()) base += 12.0
     base += (r.averageRating ?: 3.5) * 4.0
-    if (r.latitude != null && r.longitude != null) base += 6.0
+    // A route needs points: places that can be pinned come before places that cannot
+    if (r.latitude != null && r.longitude != null) base += 30.0
     if (normFavs.any { it in haystack }) base += 18.0
     IndexedCandidate(r, haystack, base)
 }
@@ -81,9 +91,12 @@ private fun indexCandidates(pool: List<Restaurant>, normFavs: List<String>): Lis
 private fun slotTotalScore(
     cand: IndexedCandidate,
     slot: TourSlot,
-    previous: Restaurant?
+    previous: Restaurant?,
+    usedCategories: Set<String>
 ): Double {
     var score = cand.baseScore
+    // Four bowls of the same dish is not a food tour
+    if (cand.restaurant.category in usedCategories) score -= 24.0
     var kwHits = 0
     for (kw in slot.preferredKeywords) {
         if (kw in cand.haystack) kwHits++
@@ -108,10 +121,11 @@ private fun topWindowForSlot(
     usedIds: Set<String>,
     slot: TourSlot,
     previous: Restaurant?,
+    usedCategories: Set<String> = emptySet(),
     windowSize: Int = 6
 ): List<Restaurant> {
     val selectable = indexed.filter { it.restaurant.id !in usedIds }.ifEmpty { indexed }
-    val scored = selectable.map { cand -> cand.restaurant to slotTotalScore(cand, slot, previous) }
+    val scored = selectable.map { cand -> cand.restaurant to slotTotalScore(cand, slot, previous, usedCategories) }
     return scored
         .sortedWith(compareByDescending<Pair<Restaurant, Double>> { it.second }.thenBy { it.first.name })
         .take(windowSize)
@@ -132,7 +146,8 @@ fun buildFoodTourPlan(
     overrides: Map<TourSlot, String> = emptyMap(),
     now: LocalTime = LocalTime.now(ZoneId.of("Asia/Ho_Chi_Minh"))
 ): FoodTourPlan {
-    val pool = candidatePoolForTour(restaurants, district, budget)
+    val source = candidatePoolForTour(restaurants, district, budget)
+    val pool = source.places
     if (pool.isEmpty()) return FoodTourPlan(district, budget, emptyList(), 0L, 0L, 0.0)
 
     val normFavs = favoriteDishes.map(::normalized).filter(String::isNotBlank)
@@ -144,7 +159,7 @@ fun buildFoodTourPlan(
     TourSlot.entries.forEachIndexed { idx, slot ->
         val forced = overrides[slot]?.let { id -> restaurants.find { it.id == id } }
         val picked = forced ?: run {
-            val topWindow = topWindowForSlot(indexed, usedIds, slot, prevRestaurant, windowSize = 6)
+            val topWindow = topWindowForSlot(indexed, usedIds, slot, prevRestaurant, usedCategories = chosenStops.mapTo(mutableSetOf()) { it.restaurant.category }, windowSize = 6)
             topWindow[((seed + idx) % topWindow.size.coerceAtLeast(1)).coerceIn(0, topWindow.lastIndex)]
         }
 
@@ -170,7 +185,9 @@ fun buildFoodTourPlan(
         stops = chosenStops,
         estimatedMinTotal = estMin,
         estimatedMaxTotal = estMax,
-        totalDistanceKm = totalKm
+        totalDistanceKm = totalKm,
+        districtRelaxed = source.districtRelaxed,
+        budgetRelaxed = source.budgetRelaxed
     )
 }
 
@@ -178,15 +195,17 @@ fun nextAlternativeForSlot(
     restaurants: List<Restaurant>,
     currentPlan: FoodTourPlan,
     slot: TourSlot,
-    favoriteDishes: Set<String>
+    favoriteDishes: Set<String>,
+    alreadyShown: Set<String> = emptySet()
 ): Restaurant? {
     val currentStop = currentPlan.stops.find { it.slot == slot } ?: return null
     val usedIds = currentPlan.stops.map { it.restaurant.id }.toSet()
-    val pool = candidatePoolForTour(restaurants, currentPlan.district, currentPlan.budget)
+    val otherCategories = currentPlan.stops.filter { it.slot != slot }.map { it.restaurant.category }.toSet()
+    val pool = candidatePoolForTour(restaurants, currentPlan.district, currentPlan.budget).places
     val prev = currentPlan.stops.getOrNull((currentPlan.stops.indexOf(currentStop) - 1).coerceAtLeast(0))?.restaurant
     val normFavs = favoriteDishes.map(::normalized).filter(String::isNotBlank)
-    val filtered = pool.filter { it.id !in usedIds }.ifEmpty { pool.filter { it.id != currentStop.restaurant.id } }
+    val filtered = pool.filter { it.id !in usedIds && it.id !in alreadyShown }.ifEmpty { pool.filter { it.id !in usedIds } }.ifEmpty { pool.filter { it.id != currentStop.restaurant.id } }
     if (filtered.isEmpty()) return null
     val indexed = indexCandidates(filtered, normFavs)
-    return topWindowForSlot(indexed, emptySet(), slot, prev, windowSize = 1).firstOrNull()
+    return topWindowForSlot(indexed, emptySet(), slot, prev, otherCategories, windowSize = 1).firstOrNull()
 }

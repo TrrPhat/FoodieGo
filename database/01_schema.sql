@@ -1,7 +1,7 @@
 -- FoodieGo initial schema. Target: MySQL 8.0.16+.
 -- Run once against a NEW database. This file contains no DROP/TRUNCATE commands.
 -- If a database named foodiego already exists, review it before continuing.
-CREATE DATABASE foodiego CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS foodiego CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE foodiego;
 SET NAMES utf8mb4;
 SET time_zone = '+00:00';

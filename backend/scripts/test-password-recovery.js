@@ -4,12 +4,12 @@ import mysql from 'mysql2/promise';
 import { readFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
-import { loadConfig } from '../src/config.js';
+import { loadConfig } from '../src/config/config.js';
 import { createApp } from '../src/app.js';
-import { createRepository } from '../src/repository.js';
-import { createAccountRepository } from '../src/account-repository.js';
-import { createPasswordRepository } from '../src/password-repository.js';
-import { newToken, tokenHash } from '../src/security.js';
+import { createRepository } from '../src/repositories/restaurant-repository.js';
+import { createAccountRepository } from '../src/repositories/account-repository.js';
+import { createPasswordRepository } from '../src/repositories/password-repository.js';
+import { newToken, tokenHash } from '../src/utils/security.js';
 
 const database = `foodiego_password_test_${Date.now()}_${randomUUID().slice(0, 8)}`;
 let control, pool, server, created = false;

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import mysql from 'mysql2/promise';
 import { readFile, writeFile } from 'node:fs/promises';
-import { loadConfig } from '../src/config.js';
+import { loadConfig } from '../src/config/config.js';
 
 const name = `foodiego_import_check_${Date.now()}`;
 assert.match(name, /^foodiego_import_check_[0-9]+$/);

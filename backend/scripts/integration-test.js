@@ -1,14 +1,15 @@
 // Explicit integration command only. Creates/drops its OWN unique test database.
 // Never clears or writes application rows in the configured database.
 import mysql from 'mysql2/promise';
+import { createPool } from '../src/config/database.js';
 import assert from 'node:assert/strict';
 import { readFile, unlink } from 'node:fs/promises';
 import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
-import { loadConfig } from '../src/config.js';
-import { createRepository } from '../src/repository.js';
-import { createAccountRepository } from '../src/account-repository.js';
-import { createAdminRepository } from '../src/admin-repository.js';
+import { loadConfig } from '../src/config/config.js';
+import { createRepository } from '../src/repositories/restaurant-repository.js';
+import { createAccountRepository } from '../src/repositories/account-repository.js';
+import { createAdminRepository } from '../src/repositories/admin-repository.js';
 import { createApp } from '../src/app.js';
 
 const database = `foodiego_test_${Date.now()}_${randomUUID().replaceAll('-', '').slice(0, 8)}`;
@@ -30,7 +31,7 @@ try {
   control = await mysql.createConnection(config.database);
   const before = await counts(control);
   await control.query(`CREATE DATABASE \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`); created = true;
-  pool = mysql.createPool({ ...config.database, database });
+  pool = createPool({ ...config.database, database });
   await executeFile(pool, new URL('../../database/01_schema.sql', import.meta.url));
   await executeFile(pool, new URL('../../database/08_community.sql', import.meta.url));
   await executeFile(pool, new URL('../../database/02_seed.sql', import.meta.url));
@@ -233,6 +234,15 @@ try {
   assert.equal((await request('GET', '/restaurants?budget=under50', 200)).pagination.total, 4); assertions++;
   const openDetails = (await request('GET', '/restaurants/osm-node-90001', 200)).data;
   assert.equal(openDetails.pricesUnknown, true); assert.equal(openDetails.images.length, 0); assertions++;
+  // Timestamps are real UTC moments even when the database server runs in another time zone
+  const [[newest]] = await pool.execute('SELECT created_at FROM users ORDER BY id DESC LIMIT 1');
+  assert.ok(Math.abs(Date.now() - newest.created_at.getTime()) < 10 * 60 * 1000, 'created_at must be the current moment'); assertions++;
+  // A hidden OSM place is gone everywhere: list, detail and check-in
+  await pool.execute("UPDATE osm_places SET is_active = FALSE WHERE slug = 'osm-node-90001'");
+  assert.equal((await request('GET', '/restaurants?sort=name&limit=100', 200)).pagination.total, 4);
+  await request('GET', '/restaurants/osm-node-90001', 404);
+  await request('POST', '/restaurants/osm-node-90001/checkins', 404, { mood: 'happy' }, relogin.token);
+  await pool.execute("UPDATE osm_places SET is_active = TRUE WHERE slug = 'osm-node-90001'"); assertions++;
   assert.equal((await request('GET', '/open-data/openstreetmap.json', 200)).license, 'ODbL-1.0');
   assert.equal((await request('GET', '/restaurants/nearby?latitude=16.0665&longitude=108.2188&radiusKm=1', 200)).data.some(r => r.slug === 'osm-node-90001'), true); assertions++;
   const [cafeCategory] = await pool.execute("SELECT id FROM categories WHERE slug = 'ca-phe'");

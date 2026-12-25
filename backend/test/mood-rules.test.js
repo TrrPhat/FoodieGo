@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { moodMatches } from '../src/mood-rules.js';
-import { selectMood } from '../src/discovery.js';
+import { moodMatches } from '../src/services/mood-rules.js';
+import { selectMood } from '../src/routes/discovery-routes.js';
 const r = (id, name, minPrice) => ({ id, name, minPrice, category: { name: 'Khác', slug: 'khac' } });
 test('five mood rules match Vietnamese normalized names and whole keywords', () => {
   assert.ok(moodMatches(r('1', 'BÚN CHẢ CÁ', 40000), 'sad'));

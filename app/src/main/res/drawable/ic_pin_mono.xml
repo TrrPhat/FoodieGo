@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-colour Bếp Pin for the status bar and themed icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2C8.1,2 5,5.1 5,9c0,5 7,13 7,13s7,-8 7,-13C19,5.1 15.9,2 12,2zM9.4,7.2a1.1,1.1 0,1 1,0 2.2a1.1,1.1 0,1 1,0 -2.2zM14.6,7.2a1.1,1.1 0,1 1,0 2.2a1.1,1.1 0,1 1,0 -2.2zM8.6,10.8h6.8a3.4,3.4 0,0 1,-6.8 0z" />
+</vector>

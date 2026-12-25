@@ -1,6 +1,6 @@
 import mysql from 'mysql2/promise';
 import { readFile } from 'node:fs/promises';
-import { loadConfig } from '../src/config.js';
+import { loadConfig } from '../src/config/config.js';
 let db;
 try {
   db = await mysql.createConnection(loadConfig().database);

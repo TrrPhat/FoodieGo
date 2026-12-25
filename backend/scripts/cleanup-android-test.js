@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise';
-import { loadConfig } from '../src/config.js';
+import { loadConfig } from '../src/config/config.js';
 const names = process.argv.slice(2);
 if (!names.length || names.some(name => !/^foodiego_android_test_\d+_[a-f0-9]{8}$/.test(name))) {
   console.error('Chỉ nhận tên đầy đủ database thử do android-test-server tạo. Dừng server thử trước khi dọn.'); process.exitCode = 1;

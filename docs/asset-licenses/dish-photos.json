@@ -1,0 +1,802 @@
+[
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_mi_quang_1.webp",
+    "dish": "MiQuang",
+    "title": "Mi Quang - Quan Hat Mi Quang, Cao Lau VND2000.jpg",
+    "author": "Alpha",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mi_Quang_-_Quan_Hat_Mi_Quang,_Cao_Lau_VND2000.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_mi_quang_2.webp",
+    "dish": "MiQuang",
+    "title": "Mi Quang 1A Danang.jpg",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mi_Quang_1A_Danang.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_mi_quang_3.webp",
+    "dish": "MiQuang",
+    "title": "Mi Quang Hoi An (2024).jpg",
+    "author": "Chainwit",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mi_Quang_Hoi_An_(2024).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_mi_quang_4.webp",
+    "dish": "MiQuang",
+    "title": "Mì Quảng, Da Nang, Vietnam.jpg",
+    "author": "Christopher Crouzet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_cao_lau_1.webp",
+    "dish": "CaoLau",
+    "title": "Cao lầu in Hoi An.jpg",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cao_l%E1%BA%A7u_in_Hoi_An.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_bo_1.webp",
+    "dish": "BunBo",
+    "title": "Bún bò huê close-up - Dakao Hoang.jpg",
+    "author": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_b%C3%B2_hu%C3%AA_close-up_-_Dakao_Hoang.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_bo_2.webp",
+    "dish": "BunBo",
+    "title": "Bun-Bo-Hue-from-Huong-Giang-2011.jpg",
+    "author": "Kham Tran",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bun-Bo-Hue-from-Huong-Giang-2011.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_bo_3.webp",
+    "dish": "BunBo",
+    "title": "Bún bò Huế (39838132032).jpg",
+    "author": "Vinnie Cartabiano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_b%C3%B2_Hu%E1%BA%BF_(39838132032).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_ca_1.webp",
+    "dish": "BunCa",
+    "title": "Bún cá Kiên Giang, quán Cô Ba, 20201123.jpg",
+    "author": "Phương Huy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_c%C3%A1_Ki%C3%AAn_Giang,_qu%C3%A1n_C%C3%B4_Ba,_20201123.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_ca_2.webp",
+    "dish": "BunCa",
+    "title": "Bún cá rô, ng14th8n2022 (1).jpg",
+    "author": "Phương Huy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_c%C3%A1_r%C3%B4,_ng14th8n2022_(1).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_ca_3.webp",
+    "dish": "BunCa",
+    "title": "Bún cá.JPG",
+    "author": "Viethavvh",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_c%C3%A1.JPG",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_banh_canh_1.webp",
+    "dish": "BanhCanh",
+    "title": "Bánh canh vịt (cháo vịt) Phường 3-Đông Hà (Chuồn con mụ Quỵ) (2).jpg",
+    "author": "Phương Huy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_canh_v%E1%BB%8Bt_(ch%C3%A1o_v%E1%BB%8Bt)_Ph%C6%B0%E1%BB%9Dng_3-%C4%90%C3%B4ng_H%C3%A0_(Chu%E1%BB%93n_con_m%E1%BB%A5_Qu%E1%BB%B5)_(2).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_rieu_1.webp",
+    "dish": "BunRieu",
+    "title": "Bun Rieu - Dakao Hoang.jpg",
+    "author": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bun_Rieu_-_Dakao_Hoang.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_banh_xeo_1.webp",
+    "dish": "BanhXeo",
+    "title": "Banh Xeo, Eden Center.jpg",
+    "author": "freshcrackedpepper",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Banh_Xeo,_Eden_Center.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_banh_xeo_2.webp",
+    "dish": "BanhXeo",
+    "title": "Bánh xèo with pork sausage and shrimp served with various garnishes.jpg",
+    "author": "Ser Amantio di Nicolao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_pork_sausage_and_shrimp_served_with_various_garnishes.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_banh_mi_1.webp",
+    "dish": "BanhMi",
+    "title": "Banh mi at Eden Center (4381046538).jpg",
+    "author": "The Hippie Triathlete from Encinitas, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Banh_mi_at_Eden_Center_(4381046538).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_banh_mi_2.webp",
+    "dish": "BanhMi",
+    "title": "Bánh mì chả cá Ánh Hồng quận 3, ngày 24 tháng 12 năm 2018 (2).jpg",
+    "author": "Phương Huy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_ch%E1%BA%A3_c%C3%A1_%C3%81nh_H%E1%BB%93ng_qu%E1%BA%ADn_3,_ng%C3%A0y_24_th%C3%A1ng_12_n%C4%83m_2018_(2).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_banh_beo_1.webp",
+    "dish": "BanhBeo",
+    "title": "Bánh bèo chén.jpg",
+    "author": "Nha Nghi La from Ho Chi Minh, Viet Nam",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_b%C3%A8o_ch%C3%A9n.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_pho_1.webp",
+    "dish": "Pho",
+    "title": "Beef pho 2.jpg",
+    "author": "avlxyz",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_pho_2.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_pho_2.webp",
+    "dish": "Pho",
+    "title": "HK SSP 深水埗 Sham Shui Po 元州街 133 Un Chau Street 龍鳳大廈 Lung Fung Building 越式越好味 Pho Lotus Vietnamese Cuisine Restaurant food June 2021 SS2 12.jpg",
+    "author": "Mawenag Lauengia 2336",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E5%85%83%E5%B7%9E%E8%A1%97_133_Un_Chau_Street_%E9%BE%8D%E9%B3%B3%E5%A4%A7%E5%BB%88_Lung_Fung_Building_%E8%B6%8A%E5%BC%8F%E8%B6%8A%E5%A5%BD%E5%91%B3_Pho_Lotus_Vietnamese_Cuisine_Restaurant_food_June_2021_SS2_12.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_pho_3.webp",
+    "dish": "Pho",
+    "title": "Pho Bo by Banh & Mee in Kirkgate Market.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_1.webp",
+    "dish": "Bun",
+    "title": "Bún Thịt Nướng Chả Giò.JPG",
+    "author": "Calvin Neonardi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_Th%E1%BB%8Bt_N%C6%B0%E1%BB%9Bng_Ch%E1%BA%A3_Gi%C3%B2.JPG",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bun_2.webp",
+    "dish": "Bun",
+    "title": "Bún thịt nướng bò in Xizhimen (20141226135500).JPG",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng_b%C3%B2_in_Xizhimen_(20141226135500).JPG",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_hu_tieu_1.webp",
+    "dish": "HuTieu",
+    "title": "Hủ tiếu hải sản khô hà tiên.jpg",
+    "author": "Tonbi ko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%A7_ti%E1%BA%BFu_h%E1%BA%A3i_s%E1%BA%A3n_kh%C3%B4_h%C3%A0_ti%C3%AAn.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_com_1.webp",
+    "dish": "Com",
+    "title": "Cơm tấm SG ở chợ BL ng8th4n2023 (dĩa cơm sườn trứng chả) (3).jpg",
+    "author": "Phương Huy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_t%E1%BA%A5m_SG_%E1%BB%9F_ch%E1%BB%A3_BL_ng8th4n2023_(d%C4%A9a_c%C6%A1m_s%C6%B0%E1%BB%9Dn_tr%E1%BB%A9ng_ch%E1%BA%A3)_(3).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_com_2.webp",
+    "dish": "Com",
+    "title": "Com-Tam-2008.jpg",
+    "author": "Kham Tran",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Com-Tam-2008.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_com_ga_1.webp",
+    "dish": "ComGa",
+    "title": "(So-called?) Hainan-style Chicken Rice in Bangkok (48881306971).jpg",
+    "author": "Vee Satayamas from Bangkok, Thailand",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(So-called%3F)_Hainan-style_Chicken_Rice_in_Bangkok_(48881306971).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_cuon_1.webp",
+    "dish": "Cuon",
+    "title": "Prawn Rice Paper Roll - Lunch Deli, Brighton 2026-09-29.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Prawn_Rice_Paper_Roll_-_Lunch_Deli,_Brighton_2026-09-29.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_chay_1.webp",
+    "dish": "Chay",
+    "title": "Ailin7VeganTofu.jpg",
+    "author": "AilinParsa",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Ailin7VeganTofu.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_chay_2.webp",
+    "dish": "Chay",
+    "title": "10 minute Recipe for a Healthy Garden Salad - 49859886512.jpg",
+    "author": "FitTasteTic",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:10_minute_Recipe_for_a_Healthy_Garden_Salad_-_49859886512.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_hai_san_1.webp",
+    "dish": "HaiSan",
+    "title": "Blackened tilapia with Cajun spices, lemon and lime juice.jpg",
+    "author": "Gatorfan252525",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blackened_tilapia_with_Cajun_spices,_lemon_and_lime_juice.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_hai_san_2.webp",
+    "dish": "HaiSan",
+    "title": "06-Kep Crab Market Cambodia-nX-9.jpg",
+    "author": "PsamatheM",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:06-Kep_Crab_Market_Cambodia-nX-9.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_hai_san_3.webp",
+    "dish": "HaiSan",
+    "title": "Nghêu lụa Nha Trang (1).jpg",
+    "author": "Phương Huy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Ngh%C3%AAu_l%E1%BB%A5a_Nha_Trang_(1).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_lau_1.webp",
+    "dish": "Lau",
+    "title": "Lẩu bò tại quán Bò cười (5).jpg",
+    "author": "Phương Huy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:L%E1%BA%A9u_b%C3%B2_t%E1%BA%A1i_qu%C3%A1n_B%C3%B2_c%C6%B0%E1%BB%9Di_(5).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_han_1.webp",
+    "dish": "Han",
+    "title": "Bibimbap 2.jpg",
+    "author": "ProjectManhattan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bibimbap_2.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_han_2.webp",
+    "dish": "Han",
+    "title": "Bibimbap seafood.JPG",
+    "author": "雪倫",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bibimbap_seafood.JPG",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nhat_1.webp",
+    "dish": "Nhat",
+    "title": "Large plate of sushis - panoramio.jpg",
+    "author": "Jiaqian AirplaneFan",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_plate_of_sushis_-_panoramio.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nhat_2.webp",
+    "dish": "Nhat",
+    "title": "Sushi boat (1).jpg",
+    "author": "Khaled",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sushi_boat_(1).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ramen_1.webp",
+    "dish": "Ramen",
+    "title": "Free-photo-of-a-bowl-of-ramen-with-eggs-and-meat.jpg",
+    "author": "0Zephiron0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Free-photo-of-a-bowl-of-ramen-with-eggs-and-meat.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_an_do_1.webp",
+    "dish": "AnDo",
+    "title": "Full Meals.jpg",
+    "author": "Chandumania",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Full_Meals.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_an_do_2.webp",
+    "dish": "AnDo",
+    "title": "Butter Nan and Chicken Tikka Masala.jpg",
+    "author": "Sohini Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Butter_Nan_and_Chicken_Tikka_Masala.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_pizza_1.webp",
+    "dish": "Pizza",
+    "title": "Eq it-na pizza-margherita sep2005 sml.jpg",
+    "author": "Valerio Capello at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_pizza_2.webp",
+    "dish": "Pizza",
+    "title": "Margherita - Five50 Aria.jpg",
+    "author": "pelican",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Margherita_-_Five50_Aria.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_pasta_1.webp",
+    "dish": "Pasta",
+    "title": "-2019-01-28 Spaghetti carbonara, Cromer.JPG",
+    "author": "Kolforn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:-2019-01-28_Spaghetti_carbonara,_Cromer.JPG",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_burger_1.webp",
+    "dish": "Burger",
+    "title": "Homemade Argentine hamburger with fried potatoes.jpg",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_Argentine_hamburger_with_fried_potatoes.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_burger_2.webp",
+    "dish": "Burger",
+    "title": "Breakfast burger bacon sausage tater tots egg biscuit cheese (27801930034).jpg",
+    "author": "Personal Creations",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_burger_bacon_sausage_tater_tots_egg_biscuit_cheese_(27801930034).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ga_ran_1.webp",
+    "dish": "GaRan",
+    "title": "Addendum Fried Chicken (5975971946).jpg",
+    "author": "Neil Conway from Oakland, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Addendum_Fried_Chicken_(5975971946).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ga_ran_2.webp",
+    "dish": "GaRan",
+    "title": "Chicken Kaarage.jpg",
+    "author": "StoppedTime",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Kaarage.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_thai_1.webp",
+    "dish": "Thai",
+    "title": "HK TST 尖沙咀 Tsim Sha Tsui 廣東道 120 Canton Road 海威商業中心 VIP Commercial Centre 16th floor 皇后泰國廚房 Queen's Kitchen Restaurant lunch Thai food December 2020 SS2 06.jpg",
+    "author": "MingUsuam Kimz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BB%A3%E6%9D%B1%E9%81%93_120_Canton_Road_%E6%B5%B7%E5%A8%81%E5%95%86%E6%A5%AD%E4%B8%AD%E5%BF%83_VIP_Commercial_Centre_16th_floor_%E7%9A%87%E5%90%8E%E6%B3%B0%E5%9C%8B%E5%BB%9A%E6%88%BF_Queen%27s_Kitchen_Restaurant_lunch_Thai_food_December_2020_SS2_06.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_dim_sum_1.webp",
+    "dish": "DimSum",
+    "title": "Chinese DimSum (9023590541).jpg",
+    "author": "LeonardKong",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_DimSum_(9023590541).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_steak_1.webp",
+    "dish": "Steak",
+    "title": "American rib eye beef steak lunch.jpg",
+    "author": "Apeach316",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_rib_eye_beef_steak_lunch.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_steak_2.webp",
+    "dish": "Steak",
+    "title": "Beef steak at restaurant Santa Clara.jpg",
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_steak_at_restaurant_Santa_Clara.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_taco_1.webp",
+    "dish": "Taco",
+    "title": "Tacos caseros bien cargados carne molida salteada con morrón, cebolla y especias, coronados con tomate fresco y salsa suave de ají.jpg",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tacos_caseros_bien_cargados_carne_molida_salteada_con_morr%C3%B3n,_cebolla_y_especias,_coronados_con_tomate_fresco_y_salsa_suave_de_aj%C3%AD.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_brunch_1.webp",
+    "dish": "Brunch",
+    "title": "BQM Diner Pancakes & Sausage.jpg",
+    "author": "Andrew Currie",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BQM_Diner_Pancakes_%26_Sausage.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_1.webp",
+    "dish": "CaPhe",
+    "title": "Cafe Đảo cá Koi ng10th9n2022 (ly cà phê sữa nóng) (2).jpg",
+    "author": "Phương Huy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_%C4%90%E1%BA%A3o_c%C3%A1_Koi_ng10th9n2022_(ly_c%C3%A0_ph%C3%AA_s%E1%BB%AFa_n%C3%B3ng)_(2).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_2.webp",
+    "dish": "CaPhe",
+    "title": "Cafe Quốc Hùng ng4th9n2022 (cà phê phin đang pha) (2).jpg",
+    "author": "Phương Huy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_Qu%E1%BB%91c_H%C3%B9ng_ng4th9n2022_(c%C3%A0_ph%C3%AA_phin_%C4%91ang_pha)_(2).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_3.webp",
+    "dish": "CaPhe",
+    "title": "Cafe 29, Tết 2022 (cà phê Khe Sanh) (1).jpg",
+    "author": "Phương Huy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_29,_T%E1%BA%BFt_2022_(c%C3%A0_ph%C3%AA_Khe_Sanh)_(1).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_4.webp",
+    "dish": "CaPhe",
+    "title": "\"a cup of cpffee at munsan coffee cafe 2021 from145.jpg\".jpg",
+    "author": "Mykim0918",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22a_cup_of_cpffee_at_munsan_coffee_cafe_2021_from145.jpg%22.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_5.webp",
+    "dish": "CaPhe",
+    "title": "At Vienna 2025 480.jpg",
+    "author": "Mike Peel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:At_Vienna_2025_480.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_6.webp",
+    "dish": "CaPhe",
+    "title": "Cappuccino in cafe shop.jpg",
+    "author": "Alex Chan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cappuccino_in_cafe_shop.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_ca_phe_7.webp",
+    "dish": "CaPhe",
+    "title": "Cafe in Vietnam.jpg",
+    "author": "Timi-Ling",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_in_Vietnam.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_tra_1.webp",
+    "dish": "Tra",
+    "title": "Heat wave relief.jpg",
+    "author": "Edna Winti",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heat_wave_relief.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_tra_2.webp",
+    "dish": "Tra",
+    "title": "HK MK 旺角 Mong Kok 奶路臣街 6 Nelson Street 彌敦道 636 Nathan Road 永隆銀行中心 CMB Wing Lung Bank Centre shop 花園餐廳 Sweetheart Garden Restaurant drink milk tea cup October 2025 N13P 05.jpg",
+    "author": "FHSING MAgasdk",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mong_Kok_%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%97_6_Nelson_Street_%E5%BD%8C%E6%95%A6%E9%81%93_636_Nathan_Road_%E6%B0%B8%E9%9A%86%E9%8A%80%E8%A1%8C%E4%B8%AD%E5%BF%83_CMB_Wing_Lung_Bank_Centre_shop_%E8%8A%B1%E5%9C%92%E9%A4%90%E5%BB%B3_Sweetheart_Garden_Restaurant_drink_milk_tea_cup_October_2025_N13P_05.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_che_1.webp",
+    "dish": "Che",
+    "title": "Chè đậu đen nhà làm (tháng 1 năm 2018) (4).jpg",
+    "author": "Phương Huy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A8_%C4%91%E1%BA%ADu_%C4%91en_nh%C3%A0_l%C3%A0m_(th%C3%A1ng_1_n%C4%83m_2018)_(4).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_kem_1.webp",
+    "dish": "Kem",
+    "title": "Amorino Gelato Flowers and Macaroons.jpg",
+    "author": "Rebecrs",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amorino_Gelato_Flowers_and_Macaroons.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_kem_2.webp",
+    "dish": "Kem",
+    "title": "Antananarivo 20.JPG (2532810933).jpg",
+    "author": "Olivier Lejade from France",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antananarivo_20.JPG_(2532810933).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_tiem_banh_1.webp",
+    "dish": "TiemBanh",
+    "title": "APileOfCroissants.jpg",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:APileOfCroissants.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_tiem_banh_2.webp",
+    "dish": "TiemBanh",
+    "title": "Assorted Pastries - Indian.jpg",
+    "author": "Ramesh NG",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Assorted_Pastries_-_Indian.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_cocktail_1.webp",
+    "dish": "Cocktail",
+    "title": "After a long day... (18987453125).jpg",
+    "author": "cloud.shepherd",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:After_a_long_day..._(18987453125).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_cocktail_2.webp",
+    "dish": "Cocktail",
+    "title": "Citrojito Mojito.jpg",
+    "author": "Calpay",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citrojito_Mojito.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_cocktail_3.webp",
+    "dish": "Cocktail",
+    "title": "Mango mojito.jpg",
+    "author": "Janine from Mililani, Hawaii, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mango_mojito.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bia_1.webp",
+    "dish": "Bia",
+    "title": "Beer and bread.jpg",
+    "author": "Jon Sullivan",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Beer_and_bread.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_bia_2.webp",
+    "dish": "Bia",
+    "title": "Beers to taste at Helsinki Beer Festival 2016.jpg",
+    "author": "JIP",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beers_to_taste_at_Helsinki_Beer_Festival_2016.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_khu_am_thuc_1.webp",
+    "dish": "KhuAmThuc",
+    "title": "Live seafood for sale in Phu Quoc night market Vietnam 4.jpg",
+    "author": "FrogsLegs71",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Live_seafood_for_sale_in_Phu_Quoc_night_market_Vietnam_4.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nha_hang_1.webp",
+    "dish": "NhaHang",
+    "title": "Bữa cơm gia đình, tháng 4 năm 2018 (12).jpg",
+    "author": "Phương Huy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:B%E1%BB%AFa_c%C6%A1m_gia_%C4%91%C3%ACnh,_th%C3%A1ng_4_n%C4%83m_2018_(12).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nha_hang_2.webp",
+    "dish": "NhaHang",
+    "title": "Ban thuc an.jpg",
+    "author": "Buileducanh",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ban_thuc_an.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nha_hang_3.webp",
+    "dish": "NhaHang",
+    "title": "Bữa cơm gia đình, tháng 4 năm 2018 (6).jpg",
+    "author": "Phương Huy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:B%E1%BB%AFa_c%C6%A1m_gia_%C4%91%C3%ACnh,_th%C3%A1ng_4_n%C4%83m_2018_(6).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nha_hang_4.webp",
+    "dish": "NhaHang",
+    "title": "Ba khía muối.jpg",
+    "author": "Baoothersks",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ba_kh%C3%ADa_mu%E1%BB%91i.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nha_hang_5.webp",
+    "dish": "NhaHang",
+    "title": "- panoramio (3363).jpg",
+    "author": "jetsun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:-_panoramio_(3363).jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/dish_nha_hang_6.webp",
+    "dish": "NhaHang",
+    "title": "Cơm Chiên, Da Nang, Vietnam.jpg",
+    "author": "Christopher Crouzet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_Chi%C3%AAn,_Da_Nang,_Vietnam.jpg",
+    "changes": "Cắt 3:2, thu nhỏ 900×600, nén WebP"
+  }
+]

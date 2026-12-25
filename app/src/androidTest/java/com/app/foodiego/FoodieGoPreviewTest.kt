@@ -40,6 +40,11 @@ class FoodieGoPreviewTest {
         compose.onNodeWithTag("discovery-list").performScrollToNode(hasTestTag("open-restaurant-$slug"))
         compose.onNodeWithTag("open-restaurant-$slug").performScrollTo().performSemanticsAction(SemanticsActions.OnClick) { it() }
     }
+    /** Floating messages cover the lowest rows while they show; the emulator can be slow to time them out. */
+    private fun messageGone() {
+        waitIdleStore()
+        compose.waitUntil(30000) { compose.onAllNodesWithTag("app-message").fetchSemanticsNodes().isEmpty() }
+    }
     private fun registerUser(): String {
         tab("Cá nhân").performClick()
         compose.onNode(hasText("Đăng ký") and hasClickAction()).performClick()
@@ -47,7 +52,7 @@ class FoodieGoPreviewTest {
         compose.onNodeWithText("Tên hiển thị").performTextInput("Android Tester")
         compose.onNodeWithText("Email").performTextInput(address)
         compose.onNodeWithText("Mật khẩu", substring = false).performTextInput("Android-test-123!")
-        compose.onNodeWithText("Tôi hiểu thông tin tài khoản và chia sẻ được lưu trên server FoodieGo.").performScrollTo()
+        compose.onNodeWithText("Tôi hiểu thông tin tài khoản và chia sẻ được lưu trên hệ thống FoodieGo.").performScrollTo()
         compose.onNode(isToggleable()).performClick()
         compose.onNodeWithText("Tạo tài khoản").performScrollTo().performClick()
         waitText("Android Tester"); waitIdleStore()
@@ -112,7 +117,7 @@ class FoodieGoPreviewTest {
 
     @Test fun contributionAndReportReachAdminQueue() {
         registerUser()
-        compose.waitUntil(10000) { compose.onAllNodesWithText("Chào mừng bạn đến FoodieGo.", substring = true).fetchSemanticsNodes().isEmpty() }
+        messageGone()
         compose.onNodeWithText("Đóng góp của tôi").performScrollTo().performClick()
         waitText("Đề xuất quán mới")
         compose.onNodeWithText("Đề xuất quán mới").performClick()
@@ -142,7 +147,7 @@ class FoodieGoPreviewTest {
         compose.runOnIdle { store.perform { store.signOut(); store.authenticate("android-admin@example.test", "Android-test-123!") } }
         waitIdleStore()
         tab("Cá nhân").performClick()
-        compose.waitUntil(10000) { compose.onAllNodesWithText("Đã gửi. Bạn có thể theo dõi", substring = true).fetchSemanticsNodes().isEmpty() }
+        messageGone()
         compose.onNodeWithText("Không gian quản trị").performScrollTo().performClick()
         waitText("Thêm quán")
         compose.onNodeWithText("Đóng góp", substring = false).performClick()
@@ -211,12 +216,13 @@ class FoodieGoPreviewTest {
         Assert.assertEquals(1, runBlocking { store.api.pages("/me/favorites") }.size)
         tab("Đã lưu").performClick(); waitText("Mì Quảng Bà Mua")
         tab("Cá nhân").performClick()
-        compose.onNodeWithText("Gu ăn của bạn").performClick()
+        messageGone(); compose.onNodeWithText("Gu ăn của bạn").performScrollTo().performClick()
         compose.onNodeWithText("Bánh xèo").performClick().assertIsOn()
         compose.onNodeWithText("Lưu sở thích").performClick(); waitIdleStore()
         compose.waitUntil(15000) { "Bánh xèo" in store.tastes }
         Assert.assertEquals("Bánh xèo", runBlocking { store.api.request("GET", "/me/preferences") }.getJSONArray("data").getJSONObject(0).getString("name"))
-        compose.onNodeWithText("Hồ sơ cá nhân").performClick()
+        messageGone()
+        compose.onNodeWithText("Hồ sơ cá nhân").performScrollTo().performClick()
         compose.onNodeWithText("Tên hiển thị").performTextReplacement("Android Updated")
         compose.onNodeWithText("Lưu thay đổi").performClick(); waitText("Android Updated")
         Assert.assertEquals("Android Updated", runBlocking { store.api.request("GET", "/me") }.getJSONObject("data").getString("name"))
@@ -232,6 +238,7 @@ class FoodieGoPreviewTest {
         Assert.assertEquals(address, restored.profile?.email)
         Assert.assertTrue("mi-quang" in restored.saved)
         Assert.assertTrue("Bánh xèo" in restored.tastes)
+        messageGone()
         compose.onNodeWithText("Đăng xuất", useUnmergedTree = true).performScrollTo().performClick()
         compose.onNode(hasText("Đăng xuất") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).performClick()
         compose.waitUntil(15000) { store.profile == null }
@@ -245,6 +252,7 @@ class FoodieGoPreviewTest {
         openRestaurant("mi-quang")
         try { compose.waitUntil(15000) { compose.onAllNodesWithTag("detail-list").fetchSemanticsNodes().isNotEmpty() } }
         catch (failure: Throwable) { throw AssertionError("Detail screen: ${compose.onRoot().printToString()}", failure) }
+        messageGone()
         compose.onNodeWithTag("detail-list").performScrollToNode(hasText("Viết đánh giá"))
         compose.onNodeWithText("Viết đánh giá").performClick()
         compose.onNodeWithText("Gửi đánh giá").performScrollTo().performClick()
@@ -272,7 +280,7 @@ class FoodieGoPreviewTest {
         compose.onNodeWithText("Quay ngay").performClick()
         compose.waitUntil(15000) { compose.onAllNodesWithTag("roulette-winner").fetchSemanticsNodes().isNotEmpty() }
         val first = compose.onNodeWithTag("roulette-winner").fetchSemanticsNode().config[SemanticsProperties.Text].first().text
-        compose.onNodeWithText("Quay lại").performClick()
+        compose.onNodeWithText("Quay lần nữa").performClick()
         compose.waitUntil(15000) { compose.onAllNodesWithTag("roulette-winner").fetchSemanticsNodes().isNotEmpty() }
         val second = compose.onNodeWithTag("roulette-winner").fetchSemanticsNode().config[SemanticsProperties.Text].first().text
         Assert.assertNotEquals(first, second)
@@ -364,6 +372,7 @@ class FoodieGoPreviewTest {
 
     @Test fun changeAndRecoverPasswordThroughEmailCode() {
         val address = registerUser()
+        messageGone()
         compose.onNodeWithText("Đổi mật khẩu", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("Mật khẩu hiện tại").performTextInput("Android-test-123!")
         compose.onNodeWithText("Mật khẩu mới", substring = false).performTextInput("Android-changed-456!")
@@ -371,6 +380,7 @@ class FoodieGoPreviewTest {
         compose.onNodeWithText("Lưu mật khẩu mới").performScrollTo().performSemanticsAction(SemanticsActions.OnClick) { it() }
         waitText("Mừng bạn trở lại."); waitIdleStore()
         Assert.assertNull(store.profile)
+        messageGone()
         compose.onNodeWithText("Quên mật khẩu?").performScrollTo().performClick()
         compose.onNodeWithText("Email khôi phục").performTextInput(address)
         compose.onNodeWithText("Gửi mã khôi phục").performScrollTo().performClick()
@@ -392,7 +402,6 @@ class FoodieGoPreviewTest {
         tab("Khám phá").performClick()
         openRestaurant("mi-quang")
         compose.waitUntil(15000) { compose.onAllNodesWithTag("detail-list").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("detail-list").performScrollToNode(hasText("Ghé quán · Check-in"))
         compose.onNodeWithText("Ghé quán · Check-in").performClick()
         waitText("Tâm trạng bữa ăn (không bắt buộc)")
         compose.onNode(hasText("Vui") and hasClickAction()).performClick()
@@ -443,7 +452,7 @@ class FoodieGoPreviewTest {
         compose.onNodeWithText("Tiếp tục").performClick()
 
         waitText("Chuẩn gu bạn")
-        compose.onNodeWithText("Tạo lộ trình ẩm thực ngay ✨").performClick()
+        compose.onNodeWithText("Xem mục tiêu của tôi").performClick()
 
         waitText("Bắt đầu khám phá FoodieGo ✓")
         compose.onNodeWithText("Bắt đầu khám phá FoodieGo ✓").performScrollTo().performClick()
@@ -465,7 +474,7 @@ class FoodieGoPreviewTest {
 
         val email = registerUser()
         Assert.assertTrue(email.isNotBlank())
-        compose.waitUntil(10000) { compose.onAllNodesWithText("Chào mừng bạn đến FoodieGo.", substring = true).fetchSemanticsNodes().isEmpty() }
+        messageGone()
 
         compose.onNodeWithText("Giao diện").performScrollTo().performClick()
         waitText("Chế độ tối")
@@ -474,14 +483,14 @@ class FoodieGoPreviewTest {
         Assert.assertEquals("dark", store.themeMode)
         Assert.assertTrue(FoodieColors.darkThemeActive)
 
-        compose.waitUntil(10000) { compose.onAllNodesWithText("Đã chuyển sang", substring = true).fetchSemanticsNodes().isEmpty() }
+        messageGone()
         compose.onNodeWithText("Giao diện").performScrollTo().performClick()
         waitText("Chế độ sáng")
         compose.onNodeWithText("Chế độ sáng").performClick()
         compose.waitForIdle()
         Assert.assertEquals("light", store.themeMode)
 
-        compose.waitUntil(10000) { compose.onAllNodesWithText("Đã chuyển sang", substring = true).fetchSemanticsNodes().isEmpty() }
+        messageGone()
         compose.onNodeWithText("Mở Hộ chiếu Ẩm thực").performScrollTo().performClick()
         waitText("Lịch chuỗi khám phá")
         compose.onNodeWithTag("passport-list").performScrollToNode(hasText("Bếp Pin Chuẩn Gu"))

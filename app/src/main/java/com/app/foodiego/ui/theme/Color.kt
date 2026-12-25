@@ -6,92 +6,114 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 
 /**
- * FoodieGo UI v5 — Appllama 90–8–2 Anti-Slop Editorial tokens,
- * with live reactive Dark Mode support when [darkThemeActive] is true.
+ * FoodieGo UI v6 — "Gánh Phố": hand-painted street-food signage.
+ *
+ * Every role below is checked against WCAG AA by `FoodieContrastTest`. Two families exist:
+ * - Semantic roles flip with [darkThemeActive].
+ * - `Paint*` colours are signboard paint: identical in both modes, always lettered with [PaintInk].
  */
 object FoodieColors {
     var darkThemeActive by mutableStateOf(false)
 
-    // 90% Neutral Canvas & Surfaces
-    val Background: Color get() = if (darkThemeActive) Color(0xFF0A101A) else Color(0xFFF8F9FB)
-    val Surface: Color get() = if (darkThemeActive) Color(0xFF121B28) else Color(0xFFFFFFFF)
-    val SurfaceVariant: Color get() = if (darkThemeActive) Color(0xFF1B2738) else Color(0xFFF1F4F8)
-    val SilhouetteGrey: Color get() = if (darkThemeActive) Color(0xFF243245) else Color(0xFFEAEFF5)
-    val Border: Color get() = if (darkThemeActive) Color(0xFF243245) else Color(0xFFE6EBF1)
-    val Scrim: Color get() = if (darkThemeActive) Color(0xFF05080F) else Color(0xFF0F172A)
+    private fun pick(light: Long, dark: Long): Color = Color(if (darkThemeActive) dark else light)
 
-    // 8% Ink & Copy Hierarchy
-    val Ink: Color get() = if (darkThemeActive) Color(0xFFF8FAFC) else Color(0xFF0F172A)
-    val InkSecondary: Color get() = if (darkThemeActive) Color(0xFFCBD5E1) else Color(0xFF475569)
-    val Muted: Color get() = if (darkThemeActive) Color(0xFF94A3B8) else Color(0xFF64748B)
+    // Canvas & surfaces — rice paper by day, roasted coffee by night
+    val Background: Color get() = pick(0xFFFFF4D6, 0xFF24140E)
+    val Surface: Color get() = pick(0xFFFFFFFF, 0xFF3A241A)
+    val SurfaceVariant: Color get() = pick(0xFFFFE9B8, 0xFF4C3125)
+    val SilhouetteGrey: Color get() = pick(0xFFF1DDB0, 0xFF5A3C2E)
+    /** Soft divider inside a card. Card edges use [Outline]. */
+    val Border: Color get() = pick(0xFFE3C68E, 0xFF6B4A39)
+    val Scrim: Color get() = Color(0xFF1A0D08)
 
-    // 2% Primary Brand Accent — Tangerine Coral
-    val Primary: Color get() = if (darkThemeActive) Color(0xFFFF785A) else Color(0xFFFF5A36)
-    val PrimaryStrong: Color get() = if (darkThemeActive) Color(0xFFFF9680) else Color(0xFFD93D1A)
-    val OnPrimary: Color get() = Color(0xFFFFFFFF)
-    val PrimarySoft: Color get() = if (darkThemeActive) Color(0xFF341B1A) else Color(0xFFFFF1ED)
-    val OnPrimarySoft: Color get() = if (darkThemeActive) Color(0xFFFFB5A7) else Color(0xFF9E2A10)
-    val PrimaryShadow: Color get() = Color(0x2EFF5A36)
+    // The signature brush line and its hard, un-blurred drop
+    val Outline: Color get() = pick(0xFF3A1F14, 0xFFB98A6B)
+    val HardShadow: Color get() = pick(0xFF3A1F14, 0xFF120805)
 
-    // Secondary — Fresh Mint & Emerald
-    val Secondary: Color get() = if (darkThemeActive) Color(0xFF34D399) else Color(0xFF10B981)
-    val FreshMint: Color get() = Color(0xFF52D681)
-    val OnSecondary: Color get() = if (darkThemeActive) Color(0xFF052E20) else Color(0xFFFFFFFF)
-    val SecondarySoft: Color get() = if (darkThemeActive) Color(0xFF122E27) else Color(0xFFEDF9F3)
-    val OnSecondarySoft: Color get() = if (darkThemeActive) Color(0xFF6EE7B7) else Color(0xFF065F46)
-    val Success: Color get() = Secondary
+    // Lettering
+    val Ink: Color get() = pick(0xFF3A1F14, 0xFFFFF1D0)
+    val InkSecondary: Color get() = pick(0xFF5E3A2A, 0xFFEBD3B4)
+    val Muted: Color get() = pick(0xFF74492F, 0xFFD9B79C)
+
+    // The stall awning behind the greeting
+    val Awning: Color get() = pick(0xFFFFC93C, 0xFF3A241A)
+    val OnAwning: Color get() = pick(0xFF3A1F14, 0xFFFFC93C)
+    val OnAwningMuted: Color get() = pick(0xFF5E3A2A, 0xFFEBD3B4)
+
+    // Signboard paint, constant in both modes
+    val PaintYellow = Color(0xFFFFC93C)
+    val PaintSky = Color(0xFF8CC4E8)
+    val PaintHerb = Color(0xFFA9CF6E)
+    val PaintPink = Color(0xFFF3A5A0)
+    val PaintCream = Color(0xFFFFF4D6)
+    val PaintChili = Color(0xFFBF2E1C)
+    val PaintInk = Color(0xFF3A1F14)
+    val OnPaintChili = Color(0xFFFFFFFF)
+
+    // Primary — chili red
+    val Primary: Color get() = pick(0xFFBF2E1C, 0xFFFF8A6B)
+    val PrimaryStrong: Color get() = pick(0xFFA92715, 0xFFFFA98F)
+    val OnPrimary: Color get() = pick(0xFFFFFFFF, 0xFF24140E)
+    val PrimarySoft: Color get() = pick(0xFFFFDCD0, 0xFF5A2A1C)
+    val OnPrimarySoft: Color get() = pick(0xFF861D0E, 0xFFFFCDBD)
+
+    // Secondary — herb green
+    val Secondary: Color get() = pick(0xFF2F6B2A, 0xFFA9CF6E)
+    val OnSecondary: Color get() = pick(0xFFFFFFFF, 0xFF24140E)
+    val SecondarySoft: Color get() = pick(0xFFDDEDC4, 0xFF35431F)
+    val OnSecondarySoft: Color get() = pick(0xFF234F1F, 0xFFD5EDAE)
     val SuccessSoft: Color get() = SecondarySoft
     val OnSuccessSoft: Color get() = OnSecondarySoft
 
-    // Tertiary — Sunny Mango Amber
-    val Tertiary: Color get() = if (darkThemeActive) Color(0xFFFFCA3A) else Color(0xFFFFB703)
-    val OnTertiary: Color get() = Color(0xFF0F172A)
-    val TertiarySoft: Color get() = if (darkThemeActive) Color(0xFF302614) else Color(0xFFFFF7E3)
-    val OnTertiarySoft: Color get() = if (darkThemeActive) Color(0xFFFDE68A) else Color(0xFF784B00)
-    val Warning: Color get() = if (darkThemeActive) Color(0xFFF59E0B) else Color(0xFFD97706)
+    // Tertiary — turmeric yellow. A fill, never text on a light surface.
+    val Tertiary: Color get() = PaintYellow
+    val OnTertiary: Color get() = PaintInk
+    val TertiarySoft: Color get() = pick(0xFFFFE9A8, 0xFF54401A)
+    val OnTertiarySoft: Color get() = pick(0xFF6B3F00, 0xFFFFE39A)
     val WarningSoft: Color get() = TertiarySoft
     val OnWarningSoft: Color get() = OnTertiarySoft
+    val Warning: Color get() = pick(0xFF8F4A00, 0xFFFFC93C)
 
-    // Accent — Soft Periwinkle
-    val Accent: Color get() = if (darkThemeActive) Color(0xFF8B84FF) else Color(0xFF6C63FF)
-    val OnAccent: Color get() = Color(0xFFFFFFFF)
-    val AccentSoft: Color get() = if (darkThemeActive) Color(0xFF211E42) else Color(0xFFF3F1FF)
-    val OnAccentSoft: Color get() = if (darkThemeActive) Color(0xFFC7D2FE) else Color(0xFF4338CA)
+    // Accent — shrimp-paste plum
+    val Accent: Color get() = pick(0xFF7E3F6B, 0xFFE9A9D0)
+    val OnAccent: Color get() = pick(0xFFFFFFFF, 0xFF24140E)
+    val AccentSoft: Color get() = pick(0xFFF3DDEA, 0xFF4F2A44)
+    val OnAccentSoft: Color get() = pick(0xFF5E2A4E, 0xFFF7D3E8)
 
-    // Deep Navy Ink Hero Container
-    val Brown: Color get() = if (darkThemeActive) Color(0xFF162233) else Color(0xFF0F172A)
-    val OnBrown: Color get() = Color(0xFFFFFFFF)
-    val OnBrownMuted: Color get() = Color(0xFFCBD5E1)
+    // Dark signboard used behind light lettering in both modes
+    val Brown: Color get() = pick(0xFF3A1F14, 0xFF4C3125)
+    val OnBrown: Color get() = Color(0xFFFFF1D0)
+    val OnBrownMuted: Color get() = Color(0xFFEBD3B4)
 
-    // Coastal Cyan & Sky
-    val Blue: Color get() = if (darkThemeActive) Color(0xFF38BDF8) else Color(0xFF00BBE4)
-    val OceanBlue: Color get() = if (darkThemeActive) Color(0xFF7DD3FC) else Color(0xFF0284C7)
-    val BlueSoft: Color get() = if (darkThemeActive) Color(0xFF12283B) else Color(0xFFEDF9FD)
-    val BlueText: Color get() = if (darkThemeActive) Color(0xFFBAE6FD) else Color(0xFF026AA2)
+    // Plastic-stool blue
+    val Blue: Color get() = pick(0xFF1B5FAA, 0xFF8CC4E8)
+    val OnBlue: Color get() = pick(0xFFFFFFFF, 0xFF24140E)
+    val OceanBlue: Color get() = Blue
+    val BlueSoft: Color get() = pick(0xFFD6EAF6, 0xFF20394B)
+    val BlueText: Color get() = pick(0xFF174F8C, 0xFFBFE0F5)
 
-    // Quiet Semantic Pastel Tile Aliases
+    // Soft tile aliases
     val CyanTile: Color get() = BlueSoft
     val MintTile: Color get() = SecondarySoft
     val LavenderTile: Color get() = AccentSoft
     val SunnyTile: Color get() = TertiarySoft
-    val CoralTile: Color get() = if (darkThemeActive) Color(0xFF331B25) else Color(0xFFFFF0F4)
-    val CardShadow: Color get() = if (darkThemeActive) Color(0x33000000) else Color(0x140F172A)
+    val CoralTile: Color get() = PrimarySoft
 
-    // Error — Soft Coral Crimson
-    val Error: Color get() = if (darkThemeActive) Color(0xFFFB7185) else Color(0xFFE11D48)
-    val OnError: Color get() = Color(0xFFFFFFFF)
-    val ErrorSoft: Color get() = if (darkThemeActive) Color(0xFF351722) else Color(0xFFFFF0F4)
-    val OnErrorSoft: Color get() = if (darkThemeActive) Color(0xFFFDA4AF) else Color(0xFF9F1239)
+    // Error — beetroot, kept apart from chili red
+    val Error: Color get() = pick(0xFFA3123F, 0xFFFF9BB0)
+    val OnError: Color get() = pick(0xFFFFFFFF, 0xFF24140E)
+    val ErrorSoft: Color get() = pick(0xFFFFDDE4, 0xFF5A1E30)
+    val OnErrorSoft: Color get() = pick(0xFF7D0E31, 0xFFFFCBD6)
 
-    // Per-Mood Pastel Tiles
-    val SadBg: Color get() = CyanTile
-    val SadAccent: Color get() = OceanBlue
-    val HappyBg: Color get() = SunnyTile
+    // Mood tiles
+    val SadBg: Color get() = BlueSoft
+    val SadAccent: Color get() = Blue
+    val HappyBg: Color get() = TertiarySoft
     val HappyAccent: Color get() = Warning
-    val BrokeBg: Color get() = MintTile
+    val BrokeBg: Color get() = SecondarySoft
     val BrokeAccent: Color get() = Secondary
-    val DeadlineBg: Color get() = LavenderTile
+    val DeadlineBg: Color get() = AccentSoft
     val DeadlineAccent: Color get() = Accent
-    val DateBg: Color get() = CoralTile
+    val DateBg: Color get() = ErrorSoft
     val DateAccent: Color get() = Error
 }

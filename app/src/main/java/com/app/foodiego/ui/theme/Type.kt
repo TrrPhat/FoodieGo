@@ -27,94 +27,44 @@ val PlusJakartaSans = FontFamily(
     variableFont(R.font.plus_jakarta_sans, FontWeight.ExtraBold, 800)
 )
 
-val Typography = Typography(
-    displaySmall = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 34.sp,
-        lineHeight = 40.sp,
-        letterSpacing = (-0.8).sp,
-        fontFeatureSettings = "tnum"
-    ),
-    headlineLarge = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 28.sp,
-        lineHeight = 34.sp,
-        letterSpacing = (-0.5).sp,
-        fontFeatureSettings = "tnum"
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = (-0.3).sp,
-        fontFeatureSettings = "tnum"
-    ),
-    titleLarge = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Bold,
-        fontSize = 20.sp,
-        lineHeight = 26.sp,
-        letterSpacing = (-0.2).sp,
-        fontFeatureSettings = "tnum"
-    ),
-    titleMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 17.sp,
-        lineHeight = 23.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    titleSmall = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 15.sp,
-        lineHeight = 20.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
-        lineHeight = 22.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    bodySmall = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 17.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    labelLarge = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 19.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    labelMedium = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        fontFeatureSettings = "tnum"
-    ),
-    labelSmall = TextStyle(
-        fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Bold,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 0.4.sp,
-        fontFeatureSettings = "tnum"
-    )
+/** Rounded signboard voice for titles. Swap this one family to change every headline in the app. */
+val SignboardFont = FontFamily(
+    variableFont(R.font.quicksand, FontWeight.SemiBold, 600),
+    variableFont(R.font.quicksand, FontWeight.Bold, 700)
 )
+
+/** Stacked Vietnamese marks (Ẫ, ộ) need at least 1.28x line height, so headings never use tight leading. */
+private fun signboard(size: Int, line: Int) = TextStyle(
+    fontFamily = SignboardFont,
+    fontWeight = FontWeight.Bold,
+    fontSize = size.sp,
+    lineHeight = line.sp
+)
+
+private fun copy(size: Int, line: Int, weight: FontWeight) = TextStyle(
+    fontFamily = PlusJakartaSans,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = line.sp
+)
+
+val Typography = Typography(
+    displayLarge = signboard(44, 57),
+    displayMedium = signboard(38, 49),
+    displaySmall = signboard(34, 44),
+    headlineLarge = signboard(30, 39),
+    headlineMedium = signboard(25, 33),
+    headlineSmall = signboard(22, 29),
+    titleLarge = signboard(21, 28),
+    titleMedium = signboard(18, 24),
+    titleSmall = copy(15, 21, FontWeight.Bold),
+    bodyLarge = copy(16, 24, FontWeight.Normal),
+    bodyMedium = copy(14, 21, FontWeight.Normal),
+    bodySmall = copy(12, 18, FontWeight.Medium),
+    labelLarge = copy(14, 20, FontWeight.Bold),
+    labelMedium = copy(12, 17, FontWeight.Bold),
+    labelSmall = copy(11, 15, FontWeight.Bold)
+)
+
+/** Aligned digits for prices, ratings, distances and counters. */
+fun TextStyle.tabularNumbers(): TextStyle = this.copy(fontFeatureSettings = "tnum")

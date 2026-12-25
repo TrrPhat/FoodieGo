@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-    <circle cx="256" cy="256" r="218" fill="#FEF2F2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 56 400 400" width="512" height="512">
     <!-- Croissant / pastry -->
     <path d="M 110 296 C 110 202 184 156 256 156 C 328 156 402 202 402 296 C 392 328 346 332 326 306 C 304 336 208 336 186 306 C 166 332 120 328 110 296 Z"
           fill="#F59E0B" stroke="#3A1F14" stroke-width="11" stroke-linejoin="round"/>

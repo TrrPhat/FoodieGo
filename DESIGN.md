@@ -1,43 +1,72 @@
-# FoodieGo UI v5 — Appllama Anti-Slop Editorial Design System
+# FoodieGo UI v6 — "Gánh Phố"
 
-## Nguồn cảm hứng & Triết lý thiết kế
+Giao diện lấy từ biển hiệu vẽ tay của quán vỉa hè Đà Nẵng: sơn vàng nghệ, đỏ ớt, xanh ghế nhựa, nét cọ nâu dày và khối gỗ đóng nổi. Mỗi màn phải nhận ra được là FoodieGo khi che mất logo.
 
-FoodieGo UI v5 kế thừa nền tảng trải nghiệm ẩm thực Đà Nẵng và tinh chỉnh toàn diện theo nguyên tắc **Appllama / iOS Editorial Craft** (90–8–2 tỷ lệ màu sắc, phẳng có ranh giới `1dp`, không lạm dụng đổ bóng hay khung nhiều màu gây nhiễu thị giác):
+## Ba dấu hiệu nhận diện
 
-- **Tỷ lệ 90–8–2:** 90% nền trung tính thoáng (`#F8F9FB` / `#FFFFFF` ở chế độ Sáng, `#0A101A` / `#121B28` ở chế độ Tối) + viền mảnh `#E6EBF1` / `#243245`; 8% màu ngữ nghĩa dịu (`CoralTile`, `MintTile`, `SunnyTile`, `BlueTile`, `LavenderTile`); 2% điểm nhấn Coral `#FF5A36` cho CTA chính và trạng thái đang chọn.
-- **Một họ chữ duy nhất (`PlusJakartaSans`) + `tnum`:** Loại bỏ hoàn toàn font phụ trộn lẫn (`Quicksand`), chuẩn hóa thang kích thước chữ số nguyên (`34 / 28 / 22 / 20 / 17 / 15 / 14 / 12 / 11 sp`) và bật `fontFeatureSettings = "tnum"` để căn thẳng hàng mọi thông số đánh giá (`★ 4.8`), giá tiền (`35.000đ`), bán kính (`450m`) và bộ đếm chuỗi.
-- **Hierarchy & Above-the-Fold trên Trang Khám phá (`DiscoveryScreen.kt`):** Thu gọn Hero mở đầu thành dải chào 1 dòng kết hợp bình sóng `ChefPinWaveVessel` `56.dp`, đưa cụm **Gợi ý quán kèm ảnh thật** lên ngay vùng hiển thị đầu tiên phía trên `RouletteTeaser` và nhóm lối tắt.
-- **Một tiêu đề `headlineLarge` duy nhất trên các tab gốc:** Xóa `AppHeader` tĩnh trùng lặp ở `Lộ trình`, `Bản đồ`, `Đã lưu`, `Cá nhân` để mỗi tab tự hiển thị tiêu đề biên tập lớn sắc nét.
-- **Real UI as Illustration (`OnboardingFlowScreen.kt`):** Thẻ minh họa Onboarding dùng trực tiếp thẻ quán thu nhỏ, tiến trình GPS và huy hiệu Hộ chiếu phẳng trên nền `SurfaceVariant` + viền `1dp`, kèm thanh tiến trình 3 phân đoạn `3.dp`.
+1. **Khối biển hiệu** (`PopBlock.kt`): viền nâu `2dp` và bóng cứng lệch `4dp`, không làm mờ. Khối bấm được có bóng và lún xuống khi nhấn; khối chỉ để đọc nằm phẳng. Không dùng `shadowElevation`, không gradient trang trí.
+2. **Mái bạt** (`AwningEdge`): riềm sọc đỏ và kem ở đầu trang Khám phá và màn chào.
+3. **Bếp Pin rao hàng** (`ChefPinMascot`, `SpeechBubble`): linh vật nói một câu ngắn ở nơi người dùng cần quyết định.
 
-## Tương thích đa kích cỡ màn hình & Thanh 5 tab (`AdaptiveLayout`, `FoodieBottomTabBar`)
+## Màu (`Color.kt`)
 
-- **`AdaptiveLayout.kt` (`rememberAdaptiveMetrics`):** Cân chỉnh lề ngang (`14dp` dưới `360dp`, `16dp` từ `360..409dp`, `20dp` từ `410..599dp`, `28dp` từ `600dp+`), chiều rộng nội dung tối đa `720–820dp`, tự động xếp Bento 2+1 hoặc 2×2 trên màn hình hẹp (`< 390dp`).
-- **`restaurantGridColumns()`:** Hiển thị 2 cột ổn định trên điện thoại `330..639dp`, 1 cột nếu `< 330dp` hoặc cỡ chữ lớn (`>= 1.35x`).
-- **Thanh điều hướng 5 tab phẳng (`FoodieBottomTabBar`):** `Khám phá · Lộ trình · Bản đồ · Đã lưu · Cá nhân` — sử dụng nền `Surface` phẳng cùng đường phân cách `0.5dp` phía trên (`Border`) thay vì đổ bóng nặng.
+| Vai trò | Sáng | Tối |
+| --- | --- | --- |
+| `Background` | `#FFF4D6` giấy gạo | `#24140E` cà phê rang |
+| `Surface` / `SurfaceVariant` | `#FFFFFF` / `#FFE9B8` | `#3A241A` / `#4C3125` |
+| `Outline` | `#3A1F14` | `#B98A6B` |
+| `Ink` / `InkSecondary` / `Muted` | `#3A1F14` / `#5E3A2A` / `#74492F` | `#FFF1D0` / `#EBD3B4` / `#D9B79C` |
+| `Primary` đỏ ớt | `#BF2E1C` | `#FF8A6B` |
+| `Secondary` xanh rau | `#2F6B2A` | `#A9CF6E` |
+| `Blue` ghế nhựa | `#1B5FAA` | `#8CC4E8` |
+| `Error` củ dền | `#A3123F` | `#FF9BB0` |
 
-## Luồng mở đầu, Dark Mode & Nhắc giờ ăn
+**Màu sơn `Paint*`** (vàng `#FFC93C`, xanh `#8CC4E8`, lá `#A9CF6E`, hồng `#F3A5A0`, kem `#FFF4D6`) giữ nguyên ở cả hai chế độ và luôn đi với chữ `PaintInk #3A1F14`. Vàng là màu tô, không dùng làm chữ trên nền sáng.
 
-- **Mở đầu (`OnboardingFlowScreen.kt`, `SurveyProfile.kt`):** Splash -> Onboarding 3 trang -> Khảo sát gu ăn 4 bước -> Tính toán ăn mừng (`CalculatingRevealStage`) và đồng bộ server qua `GET/PUT /api/me/onboarding-profile` ([11_foodie_survey.sql](database/11_foodie_survey.sql)).
-- **Dark Mode (`FoodieColors.darkThemeActive`, `FoodieGoTheme`):** Chọn *Sáng / Tối / Theo hệ thống* tại trang Cá nhân (`Giao diện`), đồng bộ màu thanh trạng thái/điều hướng Android (`#121B28` ở Dark Mode).
-- **Nhắc giờ ăn (`MealReminderScheduler` & `MealReminderReceiver`):** Lập lịch `AlarmManager` và nút **Gửi thử thông báo ngay** gợi ý quán phù hợp khung giờ Sáng (`07:30`), Trưa (`11:15`), Tối (`18:00`).
+`FoodieContrastTest` kiểm tra mọi cặp chữ/nền đạt WCAG AA `4.5:1`, viền và biểu tượng đạt `3:1`, ở cả hai chế độ. Thêm cặp màu mới thì thêm vào test này.
 
-## Kiểu chữ & Hệ thống Token (`Type.kt`, `Theme.kt`, `Color.kt`)
+## Chữ (`Type.kt`)
 
-- **Font duy nhất (`app/src/main/res/font/`):** `PlusJakartaSans` (`Regular 400` đến `ExtraBold 800`, kết hợp `tnum`).
+- **Quicksand Bold** cho tiêu đề và số lớn, **Plus Jakarta Sans** cho phần đọc. Cả hai nằm sẵn trong `res/font`.
+- `tabularNumbers()` chỉ dùng cho giá, điểm, khoảng cách và bộ đếm.
 
-| Thành phần | Giá trị Sáng / Tối |
-| --- | --- |
-| Nền chính (`Background`) | `#F8F9FB` / `#0A101A` |
-| Bề mặt thẻ (`Surface` / `SurfaceVariant`) | `#FFFFFF` / `#121B28` & `#F1F5F9` / `#1B2738` |
-| Viền phẳng (`Border`) | `#E6EBF1` / `#243245` (`1dp`, `shadowElevation = 0.dp`) |
-| Chữ chính / phụ / mờ (`Ink` / `InkSecondary` / `Muted`) | `#0F172A` / `#F8FAFC` |
-| Chính Coral (`Primary`) | `#FF5A36` / `#FF785A` |
-| Tích cực Mint (`Secondary`) | `#10B981` / `#34D399` |
-| Vàng Xoài (`Tertiary`) & Tím (`Accent`) | `#FFB703` & `#6C63FF` |
-| Biển Cyan (`Blue`) | `#00BBE4` / `#38BDF8` |
-| Bo góc (`FoodieShapes`) | `12dp`, `16dp`, `20dp`, `24dp`, `28dp` |
+## Hình khối và lề (`AdaptiveLayout.kt`)
 
-## Bộ minh họa linh vật & sticker món ăn
+- Bo góc: `compact 10`, `control 14`, `card 18`, `hero 24`.
+- Nét: `chip 1.5`, `card 2`. Bóng: `drop 4`, `dropSmall 3`. Bóng vẽ ngoài khung, nên khối nổi cần `padding(end = 4.dp)`.
+- Lề ngang `14 / 16 / 20 / 28dp` theo bề rộng máy. Hàng chip cuộn ngang dùng `bleedHorizontally` để chạy tới mép màn hình.
+- Lưới quán 2 cột, về 1 cột khi máy dưới `330dp` hoặc cỡ chữ từ `1.35x`.
 
-SVG nguồn và PNG nền trong suốt (`512×512`) sinh từ `scripts/generate-mascot-assets.mjs`, lưu tại `docs/assets/mascot/` và `app/src/main/res/drawable-nodpi/` (7 biến thể **Bếp Pin** và 14 sticker món ăn).
+## Từng màn
+
+- **Khám phá:** lời rao, tìm kiếm, bảng vòng quay vàng, tâm trạng, danh mục, một thẻ lớn rồi lưới quán. Thẻ lớn ưu tiên quán có ảnh và chưa đóng cửa; khi chọn tâm trạng thì giữ thứ hạng của tâm trạng và nói rõ lý do.
+- **Vòng quay** (`RouletteSheet.kt`): bánh xe hội chợ có đèn; kết quả vẫn do server chọn.
+- **Lộ trình:** bộ ghép ưu tiên quán có tọa độ để vẽ được đường đi và tránh lặp món. Không đủ tọa độ thì ghi "Chưa rõ", không ghi 0 km.
+- **Bản đồ** (`OsmRestaurantMap.kt`): bản đồ tràn màn, ghim là biển món, danh sách trong bảng kéo. Giữ nguyên nguồn OSM, gom cụm và camera; chế độ tối chỉ giảm sáng lớp raster.
+- **Chi tiết:** ảnh của quán hoặc ảnh minh họa món kèm tác giả, bảng thông tin, nút Check-in cố định ở đáy. Lỗi đánh giá không làm mất thông tin quán.
+- **Cộng đồng:** bảng ghim giấy nhớ, đọc đánh giá của tối đa 8 quán nhiều chia sẻ nhất qua `FoodieStore.loadReviews`.
+- **Hộ chiếu:** album sticker, lịch đóng dấu, thử thách, nhật ký.
+- **Đã lưu, Cá nhân, Quản trị, biểu mẫu:** cùng `PopCard`, `PopChip`, `popSurface`.
+
+## Chuyển động (`UxMotion.kt`)
+
+- Lún khi nhấn, `popIn` lần lượt khi mở màn, lưu quán nảy nhẹ, vòng quay và pháo giấy khi có kết quả.
+- Mọi hiệu ứng đi qua `areUxAnimationsEnabled()`: tắt hiệu ứng trong hệ thống thì nội dung hiện ngay. Không thêm chuyển động vào trạng thái lỗi hoặc trống.
+
+## Linh vật và sticker
+
+SVG nguồn và PNG `512×512` sinh từ `scripts/generate-mascot-assets.mjs`, lưu ở `docs/assets/mascot/` và `app/src/main/res/drawable-nodpi/`: 7 biến thể Bếp Pin, 14 sticker món. Sticker dùng cho ghim bản đồ, bộ lọc và hộ chiếu.
+
+**Ảnh minh họa món:** quán chưa có ảnh riêng dùng ảnh chụp món ăn giấy phép mở, chọn theo tên quán và loại món (`domain/DishGroup.kt`). Mọi ảnh minh họa đều có nhãn: "Hình minh họa" trên thẻ, "Minh họa" trên ô nhỏ. Trang chi tiết ghi thêm tác giả, giấy phép và liên kết nguồn. Có ảnh thật của quán thì luôn dùng ảnh thật.
+
+## Luật trước khi giao
+
+- Loading, lỗi có nút **Thử lại**, và trống có bước tiếp theo là ba trạng thái tách biệt. Không hiện trống khi còn đang tải.
+- Vùng chạm tối thiểu `48dp`.
+- Tên quán và địa chỉ dài có giới hạn dòng và dấu ba chấm.
+- Thiếu giá, giờ mở cửa hay tọa độ thì nói thẳng là chưa có, không điền số minh họa.
+- Chưa tải được không phải là trống: danh sách của tài khoản chỉ hiện trạng thái trống khi đã tải xong; tải lỗi thì hiện lỗi kèm "Thử lại".
+- Bộ lọc bị nới (lộ trình thiếu quán trong khu hoặc trong mức giá) thì ghi rõ ngay trong thẻ tóm tắt.
+- Hộp thoại dùng `PopDialog`, dòng bật/tắt dùng `ToggleLine` để cả dòng là một vùng chạm và trình đọc màn hình đọc đủ nhãn.
+- Nhắc giờ ăn chỉ hiện là đang bật khi Android thật sự cho phép thông báo.
+- Màu, bo góc, nét chỉ lấy từ token. Ngoại lệ: nền trình xem ảnh toàn màn hình luôn tối.

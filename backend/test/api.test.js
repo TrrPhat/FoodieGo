@@ -4,10 +4,10 @@ import { once } from 'node:events';
 import { IncomingMessage, ServerResponse } from 'node:http';
 import { Duplex } from 'node:stream';
 import { createApp } from '../src/app.js';
-import { createRepository, buildWhere } from '../src/repository.js';
-import { parseFilters, parseSlug } from '../src/validation.js';
-import { loadConfig } from '../src/config.js';
-import { selectOpenStreetMapPlace } from '../src/repository.js';
+import { createRepository, buildWhere } from '../src/repositories/restaurant-repository.js';
+import { parseFilters, parseSlug } from '../src/utils/validation.js';
+import { loadConfig } from '../src/config/config.js';
+import { selectOpenStreetMapPlace } from '../src/repositories/restaurant-repository.js';
 
 test('OpenStreetMap place query keeps unknown prices explicit and tags its provenance', () => {
   assert.match(selectOpenStreetMapPlace, /NULL AS min_price, NULL AS max_price/);

@@ -143,12 +143,12 @@ object MealReminderScheduler {
                     ?: "Mở FoodieGo để xem quán đặc sản & cơm trưa đang mở quanh bạn."
             )
             MealSchedule.EveningNight -> "Tối nay ăn gì ở Đà Nẵng? 🌙" to (
-                suggestedName?.let { "Bữa tối gợi ý cho bạn: $it — chạm để xem đường đi!" }
+                suggestedName?.let { "Bữa tối gợi ý cho bạn: $it — chạm để mở FoodieGo!" }
                     ?: "Food Tour buổi tối & vòng quay chọn quán đang chờ bạn khám phá."
             )
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.chef_pin_logo_clean)
+            .setSmallIcon(R.drawable.ic_pin_mono)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

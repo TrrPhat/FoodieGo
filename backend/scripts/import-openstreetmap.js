@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { loadConfig } from '../src/config.js';
+import { loadConfig } from '../src/config/config.js';
 import mysql from 'mysql2/promise';
 
 const sourcePath = new URL('../../database/imports/openstreetmap/danang-places-2026-11-04.json', import.meta.url);

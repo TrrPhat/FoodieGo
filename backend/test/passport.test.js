@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseOnboardingProfileInput, summarizePassport } from '../src/passport-routes.js';
+import { parseOnboardingProfileInput, summarizePassport } from '../src/routes/passport-routes.js';
 
 test('summarizePassport computes streaks, levels, districts, categories, and Waterllama challenges', () => {
   const empty = summarizePassport({ checkins: [], favoriteCount: 0, reviewCount: 0, today: '2026-11-23' });

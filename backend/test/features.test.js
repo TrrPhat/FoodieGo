@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hashPassword, verifyPassword, newToken, tokenHash } from '../src/security.js';
-import { restaurantInput, id, pageQuery, relativeImagePath } from '../src/input.js';
-import { distanceKm, selectMood, randomSelection } from '../src/discovery.js';
+import { hashPassword, verifyPassword, newToken, tokenHash } from '../src/utils/security.js';
+import { restaurantInput, id, pageQuery, relativeImagePath } from '../src/utils/input.js';
+import { distanceKm, selectMood, randomSelection } from '../src/routes/discovery-routes.js';
 
 test('password storage is salted and wrong/legacy passwords fail', async () => {
   const a = await hashPassword('foodiego-test-123'); const b = await hashPassword('foodiego-test-123');

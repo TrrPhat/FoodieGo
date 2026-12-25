@@ -2,7 +2,7 @@
 $taskBackend = Split-Path $PSScriptRoot -Parent
 Push-Location $taskBackend
 try {
-    $taskConfigText = 'import {loadConfig} from "./src/config.js"; const c=loadConfig(); console.log(JSON.stringify({host:c.host,port:c.port}));' | & node --input-type=module
+    $taskConfigText = 'import {loadConfig} from "./src/config/config.js"; const c=loadConfig(); console.log(JSON.stringify({host:c.host,port:c.port}));' | & node --input-type=module
     $taskConfig = $taskConfigText | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0 -or $taskConfig.host -notin @('127.0.0.1','localhost')) { throw 'Script này chỉ khởi động lại backend localhost.' }
     $taskListener = Get-NetTCPConnection -LocalPort $taskConfig.port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1

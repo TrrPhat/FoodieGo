@@ -1,6 +1,6 @@
 import mysql from 'mysql2/promise';
-import { loadConfig } from '../src/config.js';
-import { email } from '../src/input.js';
+import { loadConfig } from '../src/config/config.js';
+import { email } from '../src/utils/input.js';
 let db;
 try {
   const address = email(process.argv[2]);

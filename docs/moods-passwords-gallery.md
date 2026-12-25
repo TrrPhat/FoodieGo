@@ -27,7 +27,7 @@ Gợi ý trả ngẫu nhiên tối đa 2 quán. Roulette chọn 1 quán. Chưa c
 
 Chi tiết quán lấy toàn bộ mảng `images` từ backend. Vuốt ngang hoặc dùng Ảnh trước/Ảnh sau, có số thứ tự và nguồn ảnh. Chạm ảnh/Phóng to mở trình xem toàn màn hình; vuốt đổi ảnh khi ở 100%, chụm để phóng to/di chuyển ảnh hoặc dùng nút. Zoom giới hạn 100–400%, có Đặt lại. Đóng ảnh giữ lại ảnh đang chọn trong thư viện.
 
-Không tạo ảnh giả cho các quán từ CSV. Không có ảnh → Chưa có ảnh; 1 ảnh → vẫn phóng to được; nhiều ảnh → vuốt đổi ảnh. Admin tiếp tục upload và gắn ảnh qua chức năng quản trị hiện có. URL ảnh chỉ được tải từ `/uploads/` của backend, không gửi token đăng nhập theo ảnh.
+Không gắn ảnh giả vào dữ liệu quán. Quán chưa có ảnh → app hiện ảnh minh họa món giấy phép mở, luôn có nhãn và nguồn; 1 ảnh → vẫn phóng to được; nhiều ảnh → vuốt đổi ảnh. Admin tiếp tục upload và gắn ảnh qua chức năng quản trị hiện có. URL ảnh chỉ được tải từ `/uploads/` của backend, không gửi token đăng nhập theo ảnh.
 
 ## Kiểm tra
 

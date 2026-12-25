@@ -2,6 +2,22 @@
 
 Backend Node.js + Express cho database FoodieGo (MySQL 8 hoặc MariaDB/XAMPP). Cung cấp danh mục/quán, tài khoản, phiên đăng nhập, sở thích, yêu thích, đánh giá/bình luận, quản trị, upload ảnh, tìm quán gần, gợi ý và Food Roulette.
 
+## Cấu trúc mã nguồn
+
+```text
+backend/src/
+├── server.js                  # Điểm khởi chạy
+├── app.js                     # Ghép route, header bảo mật, xử lý lỗi
+├── config/                    # Đọc .env, tạo kết nối database
+├── routes/                    # Nhận request, kiểm tra đầu vào, trả JSON
+├── middleware/                # Chặn khi chưa đăng nhập hoặc không phải admin
+├── repositories/              # Truy vấn SQL
+├── services/                  # Gửi email, quy tắc tâm trạng
+└── utils/                     # Kiểm tra dữ liệu, băm mật khẩu, token
+```
+
+Luồng xử lý: `routes` → `middleware` → `repositories` → database. Khi thêm API mới: viết route trong `routes/`, câu SQL trong `repositories/`, rồi gắn route vào `app.js`. Một số route (cộng đồng, hộ chiếu) còn chứa SQL trực tiếp.
+
 ## Khởi chạy
 
 Máy hiện có Node 24.11.1. Dùng Node >=20.13. Cấu hình database trong `.env` (đã bị loại khỏi Git); `.env.example` là mẫu. Không đưa mật khẩu MySQL vào Android.

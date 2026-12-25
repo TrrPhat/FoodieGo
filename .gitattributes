@@ -1,0 +1,8 @@
+# Lưu trong Git bằng LF, tránh cảnh báo và diff giả giữa Windows và máy khác
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.jar binary
+*.webp binary
+*.ttf binary

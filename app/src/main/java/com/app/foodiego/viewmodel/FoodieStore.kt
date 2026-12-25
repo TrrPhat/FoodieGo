@@ -66,7 +66,7 @@ class FoodieStore(application: Application) : AndroidViewModel(application) {
     private fun loadSurveyProfile(): SurveyProfile {
         val raw = settings.getString("survey_profile_json", null)
         return runCatching {
-            if (raw.isNullOrBlank()) SurveyProfile() else parseSurveyProfile(JSONObject(raw))
+            if (raw.isNullOrBlank()) SurveyProfile(smartReminders = false) else parseSurveyProfile(JSONObject(raw))
         }.getOrDefault(SurveyProfile())
     }
 

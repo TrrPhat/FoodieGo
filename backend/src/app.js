@@ -1,12 +1,12 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
-import { HttpError, parseFilters, parseSlug } from './validation.js';
-import { accountRoutes } from './account-routes.js';
-import { adminRoutes } from './admin-routes.js';
-import { discoveryRoutes } from './discovery.js';
-import { passwordRoutes } from './password-routes.js';
-import { communityRoutes } from './community-routes.js';
-import { passportRoutes } from './passport-routes.js';
+import { HttpError, parseFilters, parseSlug } from './utils/validation.js';
+import { accountRoutes } from './routes/account-routes.js';
+import { adminRoutes } from './routes/admin-routes.js';
+import { discoveryRoutes } from './routes/discovery-routes.js';
+import { passwordRoutes } from './routes/password-routes.js';
+import { communityRoutes } from './routes/community-routes.js';
+import { passportRoutes } from './routes/passport-routes.js';
 
 export function createApp(
   repository,
